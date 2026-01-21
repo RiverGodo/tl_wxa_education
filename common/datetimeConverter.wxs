@@ -1,0 +1,50 @@
+var datetimetodate = function (datetime) {
+  var date = getDate(datetime);
+  return date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+}
+
+var dateTimeFilter = function (start_time, end_time) {
+  var startTime = getDate(start_time);
+  var endTime = getDate(end_time);
+  return startTime.getFullYear() + '/' + (startTime.getMonth() + 1) + '/' + startTime.getDate() + ' ' + getTwoDigits(startTime.getHours()) + ':' + getTwoDigits(startTime.getMinutes()) + '-' + getTwoDigits(endTime.getHours()) + ':' + getTwoDigits(endTime.getMinutes());
+}
+
+function getTwoDigits(time){
+  return time > 9 ? time : '0' + time;
+}
+
+var secondtominute = function (totalSecond) {
+  var hour = parseInt(totalSecond / 3600);
+  var minute = parseInt((totalSecond % 3600) / 60);
+  return hour + ':' + minute;
+}
+
+var secondformat = function (totalSecond) {
+  totalSecond = parseInt(totalSecond);
+  var minute = parseInt(totalSecond / 60);
+  if (minute.toString().length == 1) {
+    minute = '0' + minute;
+  }
+  var second = totalSecond % 60;
+  if (second.toString().length == 1) {
+    second = '0' + second;
+  }
+  return minute + ':' + second;
+}
+
+var isover = function (datetime) {
+  var date = getDate(datetime);
+  if (getDate() - date > 0) {
+    return true;
+  } else {
+    return false
+  }
+}
+
+module.exports = {
+  datetimetodate: datetimetodate,
+  secondtominute: secondtominute,
+  secondformat: secondformat,
+  dateTimeFilter: dateTimeFilter,
+  isover: isover
+};

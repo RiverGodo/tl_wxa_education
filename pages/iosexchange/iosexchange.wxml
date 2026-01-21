@@ -1,0 +1,13 @@
+<!--pages/exchange/exchange.wxml-->
+<view class='exchange_wrap'>
+  <!-- <view class='ios-title'>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/ios-warnning.png' style='width:48rpx;height:32rpx;margin-right:12rpx;margin-top:10rpx;'></image>
+    <text>由于apple政策原因，iOS用户可在“图书38套”公众号的“图书商城”兑换码。</text>
+  </view> -->
+  <view class='code_exchange_container'>
+    <view class='exchange_border'>
+      <input maxlength="10 " placeholder="请输入10位兑换码 " bindinput="bindCodeInput" />
+    </view>
+    <button type="primary " size='mini' loading="{{isLoading}}" disabled="{{code == '' || isLoading}}" style="color:#ffffff;margin-top:40rpx;width:560rpx;height:80rpx;line-height:78rpx;background: {{code == ''?'#8C9095':'#00A874'}};" bindtap='exchange_code'>确定</button>
+  </view>
+</view>

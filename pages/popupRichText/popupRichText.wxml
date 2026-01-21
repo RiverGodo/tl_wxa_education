@@ -1,0 +1,6 @@
+<view class="rich">
+    <rich-text class='ql-editor' nodes='{{nodes.content}}'></rich-text>
+    <button open-type="contact"  session-from="{{origin}}|{{nickname}}|{{avatar_url}}" plain="true" class="contact-ios">
+          <image class="service" wx:if="{{nodes.is_customer_service==1}}" src="https://sfile.tledu100.com/tl-book/wxa/images/service.png" bindtap="close" mode="aspectFit"></image>
+    </button> 
+</view>

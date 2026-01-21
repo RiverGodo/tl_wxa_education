@@ -1,0 +1,71 @@
+/* pages/couponClass/couponClass.wxss */
+.nav {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.search-input {
+  width: 618rpx;
+  height: 64rpx;
+  background: #F5F5F5;
+  border-radius: 200rpx;
+  font-size: 14px;
+  color: #8A8A8A;
+  letter-spacing: 0.23px;
+  padding-left: 72rpx;
+  margin-left: 30rpx;
+  margin-top: 10rpx;
+  display: inline-block;
+}
+
+.search-icon {
+  position: absolute;
+  left: 50rpx;
+  top: 26rpx;
+  z-index: 1;
+}
+
+.limited-time {
+  font-size: 28rpx;
+  color: #FF4F10;
+  letter-spacing: 0.5px;
+  background: #FBF9E3;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding-left: 30rpx;
+  margin-top: 14rpx;
+}
+
+.total-item {
+  font-size: 32rpx;
+  color: #00A874;
+  letter-spacing: 0.5px;
+  padding-left: 34rpx;
+  display: flex;
+  align-items: center; 
+}
+
+.total-item image {
+  width: 16rpx;
+  height: 11rpx;
+  margin-left: 22rpx;
+}
+
+.change-subject {
+  padding-top: 20rpx;
+  width: 240rpx;
+  background: #fff;
+  position: absolute;
+  right: 0;
+  top: 72rpx;
+  z-index: 2;
+}
+
+.subject-item {
+  line-height: 72rpx;
+  text-align: center;
+  width: 240rpx;
+  font-size: 32rpx;
+  color: #333333;
+  letter-spacing: 2rpx;
+}

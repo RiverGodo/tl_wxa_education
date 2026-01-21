@@ -1,0 +1,16 @@
+<!--index.wxml-->
+<view class='exchange-mode' catchtouchmove='true' wx:if="{{isShow}}" >
+	<view
+		class='exchange-subject'
+		wx:if="{{isShow}}"
+		style="width:75%"
+	>
+		<slot/>
+	</view>
+	<view class="close">
+		<view class="exchange-close" wx:if="{{isShowClose}}" bindtap="closeModel">
+			+
+		</view>
+	</view>
+</view>
+

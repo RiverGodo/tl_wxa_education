@@ -1,0 +1,6 @@
+<view>
+  <view class="error-container" wx:if="{{errorConfig.isShowErrorToast}}">
+    <view style="margin-top:20rpx"><image class="error-icon" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/error-icon.png"></image></view>
+    <view class="error-msg">{{errorConfig.content}}</view>
+  </view>
+</view>

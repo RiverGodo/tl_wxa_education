@@ -1,0 +1,34 @@
+<view class="basic-wrap">
+  <view class="basic-bg" bindtap="close"></view>
+  <view class="basic-main">
+    <view class="basic-info-prompt">
+      <text style="margin-left:30rpx">请选择你的身份以提供最佳服务</text>
+      <image src="https://sfile.tledu100.com/tl-book/wxa/images/close.png" bindtap="close" class="close" mode="aspectFill"></image>
+    </view>
+    <view class="basic-container">
+      <view class="basic-item column">
+        <view class="basic-item-title">学习阶段:</view>
+        <view class="checkbox">
+          <view bindtap="handleSelect" data-grade_id="10" class="checkbox-item {{grade_id === 10 ? 'active':''}}" style="width: 150rpx;">初中</view>
+          <view bindtap="handleSelect" data-grade_id="9" class="checkbox-item {{grade_id === 9 ? 'active':''}}" style="width: 150rpx;">高中</view>
+        </view>
+      </view>
+      <view class="basic-item column">
+        <view class="basic-item-title">{{grade_id === 10 ? '中考时间:' : '高考时间:'}}</view>
+        <view class="checkbox">
+          <view bindtap="handleSelectYear" data-year="{{item}}" class="checkbox-item {{currentYear === item ? 'active' : ''}}" wx:key="idx" wx:for-index="{{idx}}" wx:for="{{years}}">{{item}}</view>
+        </view>
+      </view>
+      <view class="basic-item choose-place" bindtap="gotoArea">
+        <view>地区:</view>
+        <view style="color: #8C9095;display:flex;align-items:center;">{{city.name ? city.name : '请选择'}}
+          <image mode="aspectFit" style="margin-left:20rpx;width: 32rpx;height: 30rpx;" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+        </view>
+      </view>
+      <view class="basic-btns">
+        <button class="btn btn-primary" loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleSubmit">确定</button>
+        <button class="btn" bindtap="close">取消</button>
+      </view>
+    </view>
+  </view>
+</view>

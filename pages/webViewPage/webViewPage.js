@@ -1,0 +1,23 @@
+// pages/webViewPage/webViewPage.js
+const app = getApp();
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function (options) {
+    if (options.hasUrl) {
+      console.log(app.globalData.url)
+      this.setData({
+        srcUrl: app.globalData.url
+      })
+    }
+  },
+})

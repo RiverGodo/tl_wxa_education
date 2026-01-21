@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "兑换学分",
+  "disableScroll": true,
+  "usingComponents": {
+    "exchange-mode": "../../component/exchangeMode/index"
+  }
+}

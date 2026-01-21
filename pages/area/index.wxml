@@ -1,0 +1,27 @@
+<view>
+  <!-- <import src="../wxSortPickerView/wxSortPickerView.wxml" /> -->
+  <view class="search-wrap">
+    <view class="search">
+      <view class="search-area">
+        <icon type="search" size="13.6" />
+        <input confirm-type="search" value="{{searchContent}}" bindinput="hanldeInput" placeholder="请输入地区" placeholder-class="placeholder" />
+        <image bindtap="handleResetContent" style="width: 30rpx;height: 30rpx;margin-right: 30rpx;" src="https://sfile.tledu100.com/tl-book/wxa/images/close.png"></image>
+      </view>
+      <!-- <view class="reset" bindtap="handleResetContent">
+        取消
+      </view> -->
+    </view>
+    <view class="search-content-title">地区</view>
+  </view>
+  <view class="area-list">
+    <!-- <template is="wxSortPickerView" data="{{wxSortPickerData}}" /> -->
+    <wxSortPicker bindconfirm="done" scrollHeight="{{scrollHeight}}" wxSortPickerData="{{wxSortPickerData}}"></wxSortPicker>
+    <view class="search-content" wx:if="{{isShowSearchResult}}">
+      <view wx:if="{{searchList.length == 0}}" class="no-data">没有找到内容~~</view>
+      <view class="search-result-item" wx:for="{{searchList}}" data-item="{{item}}" bindtap="handleGetItem">{{item.name}}</view>
+    </view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}">
+
+  </error-msg>
+</view>

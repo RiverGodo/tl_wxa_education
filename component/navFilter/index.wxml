@@ -1,0 +1,55 @@
+<view class="nav-filter" style="display:{{is_top ? 'none' : 'block'}}">
+  <view class="navs-detail-bg" wx:if="{{isShowMask}}" bindtap="close"></view>
+  <view class="search">
+    <view class="search-area block-center container">
+      <icon type="search" color="#00A874" size="14" wx:if="{{isShowCloseIcon}}" />
+      <icon type="search" color="#A1A1A1;" size="14" wx:if="{{!isShowCloseIcon}}" />
+      <input bindconfirm="handleConfirmInput" bindinput="handleGetText" confirm-type="search" placeholder="搜索图书" value="{{inputValue}}" placeholder-style="color: #8C9095;opacity: 0.6;" />
+      <view class='scan-code' bindtap="handleScanCode">
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/scanCode.png' style='width: 32rpx;height: 32rpx;'></image>
+        <view style='font-size:16rpx;margin-left:-6rpx;'>扫一扫</view>
+      </view>
+      <image bindtap="handleResetInput" wx:if="{{isShowCloseIcon}}" mode="aspectFill" class="search-clear-icon" src="https://sfile.tledu100.com/tl-book/wxa/images/close.png"></image>
+    </view>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/book-verify.jpg' style='width:710rpx;height:180rpx;display:block;margin:0 auto;' bindtap='handleGotoVerify'></image>
+    <view class="navs">
+      <view class="nav-item {{item.id == currentId && isShow ? 'active' : ''}}" wx:key="{{idx}}" wx:for-index="idx" wx:for="{{navFilters}}" data-id="{{item.id}}" bindtap="handleSelNav">
+        <text style="color: {{item.id == currentId && isShow ? '#00A874' : ''}}">{{item.name == '全部' ? navFilters[0].name : item.name}}</text>
+        <image class="nav-item-icon" mode="aspectFill" src="{{item.id == currentId && isShow ?'https://sfile.tledu100.com/tl-book/wxa/images/up.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/down.png'}}"></image>
+      </view>
+    </view>
+    <view class="navs-detail" wx:if="{{isShow}}">
+      <view class="nav-detail-item" wx:key="{{idx}}" wx:for-index="idx" data-item="{{item}}" bindtap="handleItemNav" wx:for="{{dataList}}">
+        <text style="color: {{item.isSelect ? '#00A874' : ''}}">{{item.name || item.version_years}}</text>
+        <image wx:if="{{item.isSelect}}" class="nav-detail-item-icon" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/check.png"></image>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="nav-filter" style="display:{{!is_top ? 'none' : 'block'}}">
+  <view class="navs-detail-bg" wx:if="{{isShowMask}}" bindtap="close"></view>
+  <view class="search">
+    <view class="search-area block-center container">
+      <icon type="search" color="#00A874" size="14" wx:if="{{isShowCloseIcon}}" />
+      <icon type="search" color="#A1A1A1;" size="14" wx:if="{{!isShowCloseIcon}}" />
+      <input bindconfirm="handleConfirmInput" bindinput="handleGetText" confirm-type="search" placeholder="搜索图书" value="{{inputValue}}" placeholder-style="color: #8C9095;opacity: 0.6;" />
+      <view class='scan-code' bindtap="handleScanCode">
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/scanCode.png' style='width: 32rpx;height: 32rpx;'></image>
+        <view style='font-size:16rpx;margin-left:-6rpx;'>扫一扫</view>
+      </view>
+      <image bindtap="handleResetInput" wx:if="{{isShowCloseIcon}}" mode="aspectFill" class="search-clear-icon" src="https://sfile.tledu100.com/tl-book/wxa/images/close.png"></image>
+    </view>
+    <view class="navs">
+      <view class="nav-item {{item.id == currentId ? 'active' : ''}}" wx:key="{{idx}}" wx:for-index="idx" wx:for="{{navFilters}}" data-id="{{item.id}}" bindtap="handleSelNav">
+        <text style="color: {{item.id == currentId && isShow ? '#00A874' : ''}}">{{item.name == '全部' ? navFilters[0].name : item.name}}</text>
+        <image class="nav-item-icon" mode="aspectFill" src="{{item.id == currentId && isShow ?'https://sfile.tledu100.com/tl-book/wxa/images/up.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/down.png'}}"></image>
+      </view>
+    </view>
+    <view class="navs-detail" wx:if="{{isShow}}">
+      <view class="nav-detail-item" wx:key="{{idx}}" wx:for-index="idx" data-item="{{item}}" bindtap="handleItemNav" wx:for="{{dataList}}">
+        <text style="color: {{item.isSelect ? '#00A874' : ''}}">{{item.name || item.version_years}}</text>
+        <image wx:if="{{item.isSelect}}" class="nav-detail-item-icon" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/check.png"></image>
+      </view>
+    </view>
+  </view>
+</view>

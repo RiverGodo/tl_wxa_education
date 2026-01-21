@@ -1,0 +1,20 @@
+
+var getZengZhiString = function(arr){
+  var str_list = "";
+  if(arr === undefined || arr.length == 0){
+    str_list = "无附件";
+  }else{
+    arr.forEach(function (e, i) {
+      if (i == 0) {
+        str_list = e.type_name;
+      } else {
+        str_list += '、' + e.type_name;
+      }
+    });
+  }
+  return str_list;
+}
+
+module.exports = {
+  getZengZhiString: getZengZhiString
+};

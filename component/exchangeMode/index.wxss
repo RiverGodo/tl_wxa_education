@@ -1,0 +1,240 @@
+/* component/exchangeMode/index.wxss */
+/* 兑换成功 */
+.exchange-mode {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(3,3,3,0.50);
+}
+
+.exchange-mode-content {
+  width: 616rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding-bottom: 60rpx;
+  position: absolute;
+  left: 68rpx;
+  top: 244rpx;
+  z-index: 20;
+}
+
+.exchange-title {
+  font-size: 52rpx;
+  color: #FFFFFF;
+  line-height: 122rpx;
+  position: absolute;
+  top: 0;
+  left: 204rpx;
+}
+
+.exchange-mode-content image {
+  width: 100%;
+  height: 122rpx;
+}
+
+.congratulations {
+  font-size: 36rpx;
+  color: #2B2B2B;
+  text-align: center;
+  line-height: 30px;
+  padding: 30rpx 0 10rpx;
+}
+.only-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.only-credit,.credit-learn {
+  font-size: 36rpx;
+  text-align: center;
+  line-height: 30px;
+  color: #FD6C1E;
+}
+
+.only-credit text {
+  font-size: 72rpx;
+}
+
+.icon-left {
+  width: 28rpx;
+  height: 28rpx;
+  background-color: #828282;
+  border-radius: 50%;
+  position: absolute;
+  top: 220rpx;
+  left: -15rpx;
+}
+.icon-right {
+  width: 28rpx;
+  height: 28rpx;
+  background-color: #828282;
+  border-radius: 50%;
+  position: absolute;
+  top: 220rpx;
+  right: -15rpx;
+}
+.parent-right,.parent-left {
+  width: 28rpx;
+  height: 28rpx;
+  background-color: #828282;
+  border-radius: 50%;
+  margin-top: -6rpx;
+}
+
+.parent-left {
+  margin-left: -34rpx;
+}
+
+.parent-right {
+  margin-right: -34rpx;
+}
+
+.exchange-mode-content .exchange-close {
+  width: 80rpx;
+  height: 80rpx;
+  position: absolute;
+  bottom: -130rpx;
+  left: 50%;
+  margin-left: -40rpx;
+}
+
+.parent {
+  padding: 0 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.spot {
+  width: 10rpx;
+  height: 10rpx;
+  background-color: #828282;
+  border-radius: 50%;
+  margin-top: 30rpx;
+  margin-bottom: 40rpx;
+}
+/* .parent-left {
+  top: 304rpx;
+}
+
+.parent-right {
+  top: 304rpx;
+} */
+
+.radio-group {
+  font-size: 30rpx;
+  color: #434343;
+  letter-spacing: 0;
+  line-height: 48rpx;
+  height:320rpx;
+  overflow:auto;
+}
+
+.radio-group .radio {
+  display: flex;
+  margin: 0 52rpx;
+  margin-bottom: 30rpx;
+  position: relative;
+}
+
+.radio-group radio {
+  margin-right: 20rpx;
+}
+
+.exchange-income {
+  width: 300rpx;
+  height: 76rpx;
+  border-radius: 200rpx;
+  border: 1px solid #00A874;
+  background-color: #fff;
+  color: #00A874;
+  font-size: 30rpx;
+  margin-top: 20rpx;
+}
+
+radio .wx-radio-input{
+   border-radius: 50%;/* 圆角 */
+   width: 32rpx; /* 背景的宽 */
+   height: 32rpx; /* 背景的高 */
+}
+checkbox .wx-checkbox-input{
+   border-radius: 50%;/* 圆角 */
+   width: 32rpx; /* 背景的宽 */
+   height: 32rpx; /* 背景的高 */
+}
+
+.exchange-checkbox {
+  font-size: 30rpx;
+  color: #999999;
+  line-height: 60rpx;
+  margin-bottom: 20rpx;
+  margin-left: 50rpx;
+}
+/* .radio text {
+  width: 20rpx;
+  height: 20rpx;
+  background: #C2C2C2;
+  border-radius: 50%;
+  position:absolute;
+  z-index:100;
+  top:18rpx;
+  left:8rpx;
+}
+
+radio {
+  background: none;
+}
+
+
+radio .wx-radio-input {
+  margin-right: 15rpx;
+  background: none;
+  border-radius: 50%;
+  box-sizing: border-box;
+  position: relative;
+}
+ 
+radio .wx-radio-input.wx-radio-input-checked {
+  background-color:transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-color:#F97459;
+}
+ 
+radio .wx-radio-input.wx-radio-input-checked::before {
+  background: #fff;
+  border-radius: 50%;
+  font-size: 0;
+  width: 28rpx;
+  height: 28rpx;
+  position: absolute;
+  top:14rpx;
+  left:14rpx;
+  z-index: 999;
+} */
+checkbox .wx-checkbox-input {
+  margin-right: 15rpx;
+  background: #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  position: relative;
+}
+ 
+checkbox .wx-checkbox-input.wx-checkbox-input-checked {
+  border-color:#F97459;
+}
+ 
+checkbox .wx-checkbox-input.wx-checkbox-input-checked::before {
+  background: #F97459;
+  border-radius: 50%;
+  font-size: 0;
+  width: 28rpx;
+  height: 28rpx;
+  position: absolute;
+  top:14rpx;
+  left:14rpx;
+  z-index: 999;
+}

@@ -1,0 +1,27 @@
+<wxs src="../../utils/common.wxs" module="common" />
+<scroll-view>
+<view class="my-book">
+  <view class="book-list" data-id="2">
+    <view wx:if="{{isMyBookList.length === 0}}" class="no-data">
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/not-add-book.png'></image>
+      <view class='not-subject'>还没有添加任何图书</view>
+      <view loading="true"></view>
+    </view>
+    <view class="book-item" wx:if="{{isMyBookList.length > 0}}" wx:key="{{item.book_id}}" wx:for="{{isMyBookList}}" bindtap="handleDownloadBook" data-item="{{item}}" hover-class="none">
+      <view class="book-photo">
+        <image style="width: 170rpx;height: 224rpx" mode="scaleToFill" src="{{item.img_url ? item.img_url : ''}}"></image>
+      </view>
+      <view class="book-info">
+        <view class="name overflow-ellipsis">{{item.title}}</view>
+        <view class="material overflow-ellipsis">
+          <!-- <image src='{{item.img_url}}'></image> -->
+          <image src='https://sfile.tledu100.com/tl-book/wxa/images/my-class-enclosure.jpg' style='width:30rpx;height:26rpx;margin-right:10rpx;'></image>
+          <text>{{common.getZengZhiString(item.book_resource_base)}}</text>
+        </view>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/book-already-verify.png' class='book-is-verify'></image>
+      </view>
+    </view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>
+</scroll-view>

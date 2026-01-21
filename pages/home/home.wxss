@@ -1,0 +1,245 @@
+/* pages/home/home.wxss */
+.tab {
+  display: flex;
+  justify-content: space-around;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  color: #333333;
+  letter-spacing: 0.5rpx;
+  background-color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+.subject-active {
+  position: absolute;
+  width: 100rpx;
+  height: 6rpx;
+  background: #00A974;
+  border-radius: 10rpx;
+  left: 26rpx;
+  bottom: 0;
+}
+
+.page-home-wrap {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.page-home-wrap .banner {
+  height: 300rpx;
+  width: 690rpx;
+  margin: 0 auto;
+  border-radius: 10rpx;
+  padding-top: 30rpx;
+}
+
+.page-home-wrap .banner swiper {
+  height: 300rpx;
+  width: 690rpx;
+  border-radius: 10rpx;
+}
+
+.page-home-wrap .banner image {
+  width: 690rpx;
+  height: 300rpx;
+  border-radius: 10rpx;
+}
+
+.book-list-title{
+  padding-top: 31rpx;
+  position: relative;
+  padding-left: 30rpx;
+}
+.book-list-title .title{
+  width: 100%;
+}
+.book-list-title .title text{
+  font-size: 36rpx;
+}
+.book-list-title .title .title-img {
+  width: 36rpx;
+  height: 36rpx;
+}
+.home-list {
+  width: 40rpx;
+  height: 30rpx;
+  float: right;
+  margin-right: 25rpx;
+  margin-top: 52rpx;
+}
+.my-content {
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.selected {
+  width: 150rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.8;
+  font-size: 15px;
+  color: #030303;
+  letter-spacing: 0;
+  border-bottom: 4rpx solid #00A874;
+}
+
+.no-selected {
+  width: 150rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  font-size: 15px;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.book-list {
+  padding: 0 20rpx;
+}
+
+.no-more-data {
+  text-align: center;
+  font-size: 30rpx;
+  color: #030303;
+  opacity: 0.5;
+  height: 100rpx;
+  line-height: 100rpx;
+  border-top: 1rpx solid #eee;
+}
+
+
+.go-top {
+  position: fixed;
+  bottom: 300rpx;
+  right: 10rpx;
+  width: 180rpx;
+  height: 50rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.go-top image {
+  width: 80rpx;
+  height: 80rpx;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 12rpx;
+}
+
+.home-modal,.new-user-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,.5)
+}
+
+.modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  height: 500rpx;
+} 
+
+.home-new-user {
+  position: absolute;
+  top: 200rpx;
+  left: 94rpx;
+  background-color: #fff;
+  width: 564rpx;
+  border-radius: 16rpx;
+}
+
+.new-user-title-img {
+  width: 584rpx;
+  height: 262rpx;
+  margin-top: -30rpx;
+  margin-left: -6rpx;
+}
+
+.new-user-subject,.new-user-juan,.new-user-credit {
+  padding-left: 72rpx;
+  padding-right: 80rpx;
+  padding-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 40rpx;
+  color: #3E3E3E;
+  box-sizing: border-box;
+}
+
+.new-user-subject image,.new-user-juan image,.new-user-credit image {
+  width: 102rpx;
+  height: 102rpx;
+}
+
+.new-user-content-top {
+  opacity: 0.54;
+  background: #FFE8DE;
+  border-radius: 100px;
+  width: 140rpx;
+  height: 34rpx;
+  font-size: 24rpx;
+  color: #FE4E2C;
+  text-align: center;
+  line-height: 34rpx;
+}
+
+.get-new-user {
+  width: 312rpx;
+  height: 80rpx;
+  font-size: 40rpx;
+  color: #FFFFFF;
+  letter-spacing: 0;
+  text-align: center;
+  background-image: linear-gradient(-270deg, #FB575A 0%, #FB7457 100%);
+  box-shadow: 0 4rpx 4rpx 0 rgba(241,70,72,0.31);
+  border-radius: 200rpx;
+  margin: 0 auto;
+  line-height: 80rpx;
+  margin-bottom: 40rpx;
+  margin-top: 10rpx;
+}
+
+.btn {
+  border: none;
+  background: red;
+  display: inline-block;
+}
+
+.model_view{
+  width:100%;
+  /* height: 400rpx; */
+}
+.model_image{
+  width:100%;
+  vertical-align: middle;
+}
+.model_content{
+  width:100%;
+  /* height:450rpx; */
+  /* padding:10rpx; */
+  /* overflow: hidden; */
+  background: white;
+  /* max-height: 400rpx; */
+/* overflow: scroll; */
+
+}
+

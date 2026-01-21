@@ -1,0 +1,81 @@
+<view class="validate">
+  <image wx:if="{{initialPage}}" class="full-img" bindtap="turningImg" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/0{{num}}.png"></image>
+  <view class="validate-container" wx:if="{{!initialPage}}">
+    <view class="validate-title">验证后尽享更多增值服务</view>
+    <view class="validate-items">
+      <view class="validate-item">
+        <image style="width:68rpx;height:54.4rpx" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/listening.png"></image>
+        <view style=" font-size: 24rpx;line-height: 34rpx">图书听力</view>
+        <view style="margin-top: 8rpx">在线试听下载</view>
+      </view>
+      <view class="validate-item">
+        <image style="width:74rpx;height:58.4rpx" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/martirial.png"></image>
+        <view style=" font-size: 24rpx; line-height: 34rpx">补充资料</view>
+        <view style="margin-top: 8rpx">一键批量下载</view>
+      </view>
+      <view class="validate-item">
+        <image style="width:74rpx;height:58.4rpx" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/ai.png"></image>
+        <view style=" font-size: 24rpx; line-height: 34rpx">智能推荐</view>
+        <view style="margin-top: 8rpx">提供更多选择</view>
+      </view>
+    </view>
+    <view class="validate-card">
+      <view class="validate-content">
+        <view class="left">
+          <view class="style1">10位防伪码</view>
+          <view class="style2" style="margin-top: 20rpx">验证步骤：</view>
+          <view class="style2">1.扫描图书二维码</view>
+          <view class="style2">2.输入10位防伪码</view>
+        </view>
+        <view class="right">
+          <view id="log-san-btn" class="validate-scan-btn" bindtap="hanldeCallCamera">
+            <image class="validate-span-btn-icon" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/scan.png"></image>
+            <text class="validate-scan-content">扫一扫</text>
+          </view>
+          <view>
+            <image class="validate-eg" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/v10.jpg"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="validate-card" style="margin-top: 40rpx; margin-bottom: 40rpx;">
+      <view class="validate-content">
+        <view class="left">
+          <view class="style1">16位防伪码</view>
+          <view class="style2" style="margin-top: 20rpx">验证步骤：</view>
+          <view class="style2">1.在小程序中找到对应图书 </view>
+          <view class="style2">2.点击验证按钮，输入16位防伪码</view>
+        </view>
+        <view class="right">
+           <view id="log-search-btn" class="validate-scan-btn" bindtap="searchContent">
+            <image class="validate-span-btn-icon" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/search.png"></image>
+             <text class="validate-scan-content">搜一搜</text> 
+          </view> 
+          <view>
+            <image class="validate-eg" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/v16.jpg"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="validate-card" style="margin-bottom: 80rpx;display:none">
+      <view class="validate-content">
+        <view class="left" style="width: 342rpx">
+          <view class="style1">验证防伪码</view>
+          <view class="style2" style="margin-top: 20rpx"></view>
+          <view class="style2">注: 该图书为18版图书, 如需领取增值内容, 请进入小程序搜索图书名, 领取。</view>
+        </view>
+        <view class="right">
+          <view>
+            <view class="modal-input">
+              <input bindinput="handleGetInputValue" placeholder-class="modal-placeholder" placeholder="请输入防伪码"></input>
+            </view>
+            <view class="modal-button">
+              <button loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleValidate">确定</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

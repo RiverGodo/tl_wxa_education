@@ -1,0 +1,15 @@
+<view class="need-auth">
+  <view class="need-auth-body">
+    <view class="need-auth-img">
+      <image mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/logo.png"></image>
+    </view>
+    <view class="need-auth-desc">您尚未授权, 无法使用本小程序</view>
+  </view>
+  <view class="need-auth-footer">
+    <view class="need-auth-info">请点击进入设置, 允许小程序使用用户信息</view>
+    <view>
+      <!-- <button bindtap="handleSetting">隐私设置</button> -->
+      <button open-type="getUserInfo" bindgetuserinfo="handleGetUserInfo">允许授权</button>
+    </view>
+  </view>
+</view>

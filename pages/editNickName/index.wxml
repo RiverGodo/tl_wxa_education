@@ -1,0 +1,7 @@
+<view class="window-background-color">
+    <view class="nick-name">
+      <view style="width: 120rpx;">昵称:</view> <input class="input" value="{{nickName}}" bindinput="handleGetInputValue" placeholder="请输入昵称"/>
+    </view>
+    <button class="btn" loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleSubmit">保存</button>
+    <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

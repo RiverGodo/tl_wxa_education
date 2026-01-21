@@ -1,0 +1,12 @@
+<view class="load-error">
+  <view class="load-body">
+    <view>
+      <image class="error-img" mode="aspectFit" src="../../icons/load_error.png"></image>
+    </view>
+    <view class="title">加载失败</view>
+    <view class="sub-title">请检查您的网络</view>
+  </view>
+  <view class="btns">
+    <button bindtap="restart">重新加载</button>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+.rich{
+     padding:20rpx;
+}
+.contact-ios{
+     border: none !important;
+
+}
+.service{
+     width: 100rpx;
+     position: fixed;
+     bottom: 75rpx;
+     height: 100rpx;
+     right: 50rpx;
+     z-index:3000
+}

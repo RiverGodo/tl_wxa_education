@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "正版验证",
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

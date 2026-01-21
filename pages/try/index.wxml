@@ -1,0 +1,63 @@
+<view>
+  <view wx:if="{{pageName==='听力'}}" class="listening">
+    <view class="book-photo">
+      <image wx:if="{{detail.book_img_url}}" style="width: 400rpx; height: 520rpx" src="{{detail.book_img_url}}"></image>
+      <view class="no-img" wx:if="{{!detail.book_img_url}}">
+        <view style="margin-top: 120rpx;"><image style="width: 138rpx;height: 112rpx;" src="https://sfile.tledu100.com/tl-book/wxa/images/no_img.png"></image></view>
+        <view class="name">图书教育</view>
+      </view>
+    </view>
+    <view class="book-name">
+      {{detail.book_title}}
+    </view>
+    <view class="book-description">
+      {{detail.res_name}}
+    </view>
+    <view class="audio-area">
+      <!-- <audio style="display: none" binderror="audioError" bindtimeupdate="update" src="{{detail.res_download_url}}" id="myAudio" controls></audio> -->
+      <view class="progress">
+        <view class="time">{{currentTime}}</view>
+        <view class='progress-area'>
+          <progress style='margin-top:8px;' percent="{{progress}}" stroke-width="4" />
+          <image style="left:{{progressPX - 5}}px" bindtouchend="setProgress" bindtouchmove="changeProgress" src="https://sfile.tledu100.com/tl-book/wxa/images/play_bar.png" class="progress-tag"></image>
+        </view>
+        <view class="time">{{duration}}</view>
+      </view>
+      <view class="audio-btn">
+        <image data-type="-1" bindtap="handleControlSpeed" style="width:60rpx;height:60rpx;margin-right:60rpx;" mode="aspectFit" src="{{ runRewind ? 'https://sfile.tledu100.com/tl-book/wxa/images/rewind.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/rewind_active.png' }}"></image>
+        <image bindtap="handlePlayAudio" mode="aspectFit" src="{{isShowPlay ? 'https://sfile.tledu100.com/tl-book/wxa/images/play-audio.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/paused.png'}}" style="width:120rpx;height:120rpx;"></image>
+        <image data-type="1" bindtap="handleControlSpeed" style="width:60rpx;height:60rpx;margin-left:60rpx;" mode="aspectFit" 
+        src="{{ runFast ? 'https://sfile.tledu100.com/tl-book/wxa/images/fast_forward.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/fast_forward_active.png'}}"></image>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{pageName==='文档'}}" class="artical">
+    <view class="book-name">
+      {{detail.book_title}}
+    </view>
+    <view class="book-description" style="text-align: left">
+      {{detail.book_description}}
+    </view>
+    <view class="artical-content">
+      <image wx:if="{{!isShowMessage}}" mode="aspectFill" style="width: 100%" src="{{img_src}}"></image>
+      <text wx:if="{{isShowMessage}}">如果文件无法预览，请复制链接后使用浏览器打开。</text>
+    </view>
+  </view>
+  <view class="footer">
+    <view class="footer-item" bindtap="handleIsFav">
+      <image mode="aspectFit" src="{{!is_fav ? 'https://sfile.tledu100.com/tl-book/wxa/images/like-page.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/like-page-active.png'}}" style="width:50rpx;height:40rpx"></image>
+      <view style="margin-top:5rpx;color:{{!is_fav ? '':'#00A874'}}">收藏</view>
+    </view>
+    <view class="footer-item" wx:if="{{is_show_down}}">
+      <view bindtap="gotoDownload">
+        <image mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/download-mar.png" style="width:50rpx;height:36rpx;"></image>
+        <view style="margin-top:0rpx">下载</view>
+      </view>
+    </view>
+    <!-- <view class="footer-item">
+      <image mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/test.png" style="width:50rpx;height:40rpx;"></image>
+      <view style="margin-top:5rpx">测评</view>
+    </view> -->
+    <error-msg errorConfig="{{errorConfig}}"></error-msg>
+  </view>
+</view>

@@ -1,0 +1,86 @@
+<view class="window-background-color">
+  <view class="cell cell-wrap" data-idx="1" bindtap="listenerButton">
+    <view class="name" style='border-bottom:4rpx solid #F0F0F7;height: 182rpx;line-height:182rpx'>头像</view>
+    <view class="cell-avator">
+      <image class="avator" mode="aspectFill" src="{{avatarUrl ? avatarUrl : 'https://sfile.tledu100.com/tl-book/wxa/images/anonimity.jpg'}}"></image>
+    </view>
+    <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" bindtap="gotoEditNick">
+    <view class="name" style='border-bottom: 3rpx solid #F0F0F7;'>昵称</view>
+    <view class="cell-value">{{nickName}}</view>
+    <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+  </view>
+  <view bindtap="gotoBindPhone">
+    <view class="cell">
+      <view class="name" style='border-bottom: 3rpx solid #F0F0F7;'>手机号</view>
+      <view class="cell-value" style="{{phone ? '': 'color: #E4280A;'}}">{{phone ? phone : '未绑定'}}</view>
+      <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+    </view>
+  </view>
+  <view class="cell" style="margin-top: 20rpx" data-idx="4" bindtap="listenerButton">
+    <view class="name" style='border-bottom: 3rpx solid #F0F0F7;'>身份</view>
+    <view class="cell-value">{{identity}}</view>
+    <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" data-idx="2" bindtap="listenerButton">
+    <view class="name" style='border-bottom: 3rpx solid #F0F0F7;'>{{study_stage}}</view>
+    <view class="cell-value">{{grade}}</view>
+    <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" data-idx="3" bindtap="listenerButton" wx:if="{{identity != '老师'}}">
+    <view class="name" style='border-bottom: 3rpx solid #F0F0F7;'>{{grade == '高中' ? '高考时间' : '中考时间'}}</view>
+    <view class="cell-value">{{year}}</view>
+    <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+  </view>
+  <view class="cell" bindtap="handleChangeYourArea">
+    <view class="name" style='border-bottom: 3rpx solid #F0F0F7;'>所在地区</view>
+    <view class="cell-value">{{change_area}}</view>
+    <image mode="aspectFit" class="arrow" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png"></image>
+  </view>
+  <!-- 选择地区弹框 -->
+  <view class="mode_region" wx:if="{{show_region}}" catchtap='handleClose'></view>
+  <view class="choose_area" animation="{{animationInfo}}">
+    <view class='change-province-mode'>选择省份/地区
+      <text catchtap='handleClose'>×</text>
+    </view>
+    <view wx:if="{{!hot_city}}" style='padding-left:40rpx;'>
+      <view class='ready-change'>已选择</view>
+      <view class="line">
+        <view class="selected_region {{show_province ? 'selected_active': ''}}" bindtap='handleChangeCityTab' data-item="1">{{region_a}}</view>
+        <view class="selected_region selected_region_position {{show_city ? 'selected_active': ''}}" bindtap='handleChangeCityTab' data-item="2">{{region_b}}</view>
+        <view class='active' animation="{{animationData}}"></view>
+      </view>
+    </view>
+    <view class='hot-province' wx:if="{{hot_city}}">
+      <view class='hot-title'>热门城市</view>
+      <view class='hot-provice-list'>
+        <text catchtap='handleChangeHotCity' wx:for="{{hot_city_list}}" wx:key="index" data-item='{{item}}'>{{item.city_name}}</text>
+      </view>
+    </view>
+    <view class='ready-change' style='padding-left:40rpx;'>{{change_city}}</view>
+    <view style="overflow: auto;height: 500rpx" wx:if="{{show_province}}">
+      <view wx:for="{{province_list}}" class='province-li' wx:key="city_id">
+        <text class='city-f'>{{item.city_f}}</text>
+        <view style='width:90%'>
+          <view wx:for="{{item.city_list}}" wx:key="index" wx:for-item="child" class="province-li-view {{child.is_show ? 'province-li-view-active' : ''}}" catchtap='handleChangeHotProvice' data-item="{{child}}" >
+            <text>{{child.city_name}}</text>
+            <image style='width:30rpx;height:28rpx;margin-right:30rpx;' src='https://sfile.tledu100.com/tl-book/wxa/images/select.png' wx:if="{{child.is_show}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{show_city}}" class='province-ul'>
+      <view wx:for="{{city_list}}" class='province-li' wx:key="city_id">
+        <text class='city-f'>{{item.city_f}}</text>
+        <view style='width:90%'>
+          <view wx:for="{{item.city_list}}" wx:key="index" wx:for-item="child" class="province-li-view {{child.is_show ? 'province-li-view-active' : ''}}" data-item="{{child}}" bindtap='handleChangeCity' >
+            <text>{{child.city_name}}</text>
+            <image style='width:30rpx;height:28rpx;margin-right:30rpx;' src='https://sfile.tledu100.com/tl-book/wxa/images/select.png' wx:if="{{child.is_show}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

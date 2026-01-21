@@ -1,0 +1,11 @@
+{
+  "navigationBarBackgroundColor": "#37363D",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "所在地区",
+  "backgroundColor": "#fff",
+  "backgroundTextStyle": "light",
+  "usingComponents": {
+    "wxSortPicker": "../../component/wxSortPickerView/wxSortPickerView",
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

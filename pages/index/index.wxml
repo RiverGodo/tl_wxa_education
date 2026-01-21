@@ -1,0 +1,16 @@
+<!--index.wxml-->
+<view>
+  <view class="header" id='book_img'>
+    <nav-filter bindconfirm="done" bindsearchconfirm="handleConfirmInput" subjects="{{subjects}}" versions="{{versions}}" grades="{{grades}}" class="is-top" is_top="{{is_top}}"></nav-filter>
+  </view>
+  <view class="book-list"></view>
+  <view style='margin-top:20rpx;'>
+    <view wx:if="{{bookList.length == 0 && isLoading}}" style="padding-top: 80rpx;" class="no-data">没有找到内容~~</view>
+    <book-item bookList="{{bookList}}" />
+    <view class="no-more-data" wx:if="{{noMoreData}}">
+      暂无更多内容
+    </view>
+  </view>
+  <!-- <basic-info city="{{city}}" bindclose="close" wx:if="{{showWindow}}"></basic-info> -->
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

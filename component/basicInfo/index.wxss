@@ -1,0 +1,128 @@
+.basic-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11;
+}
+
+.basic-bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.basic-main {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  bottom: 0;
+  margin-left: -40%;
+  margin-top: -60%;
+  width: 80%;
+  max-height: 74%;
+  z-index: 11;
+  background: #fff;
+  border-radius: 8rpx;
+}
+
+.basic-info-prompt {
+  background: #f6f6f8;
+  border: 1rpx solid #eee;
+  font-size: 32rpx;
+  color: #00a874;
+  letter-spacing: 0.72rpx;
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+  position: relative;
+  border-radius: 8rpx 8rpx 0 0;
+}
+
+.basic-container {
+  margin: 20rpx 30rpx 0 30rpx;
+}
+
+.basic-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 163rpx;
+  border-bottom: 1rpx solid #d9d9d9;
+  font-size: 32rpx;
+}
+
+.column {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.basic-item-title {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 30rpx;
+}
+.close{
+  position: absolute;
+  right: 20rpx;
+  top: 25rpx;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+}
+
+.checkbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1rpx solid #00a874;
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.checkbox-item {
+  /* width: 140rpx; */
+  padding-left: 10px;
+  padding-right: 10px;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #00a874;
+  letter-spacing: 0;
+  border-right: 1rpx solid #00a874;
+  margin-right: -2rpx;
+}
+
+ .active {
+  background: #00a874;
+  color: #fff;
+} 
+.basic-btns{
+  display: flex;
+  justify-content: center;
+  margin-top: 50rpx;
+}
+
+.btn{
+  width: 35%;
+  font-size: 30rpx;
+}
+.btn-primary{
+  background: #00a874;
+  color:#fff;
+}
+.choose-place{
+  height: 120rpx;
+}
+.choose-place:active{
+  background: #eee;
+}

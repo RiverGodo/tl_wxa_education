@@ -1,0 +1,46 @@
+<view class='exchange-mode' wx:if="{{is_show_success}}" bindtap='handleChooseClose'></view>
+  <view class='exchange-mode-content' wx:if="{{is_show_success}}">
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/exchange-success.png'></image>
+    <view class='exchange-title'>兑换成功</view>
+    <view class='congratulations'>恭喜你获得</view>
+    <view class='only-credit' wx:if="{{exchange_info.type == 1}}">{{exchange_info.money == 0 ? '学分' : '学币'}}<text>{{exchange_info.money == 0 ? exchange_info.point : exchange_info.money}}</text>{{exchange_info.money == 0 ? '分' : '元'}}</view>
+    <view style="text-align:center;" wx:if="{{exchange_info.type == 2}}">
+      <text class='credit-learn' wx:if="{{ exchange_info.money != 0}}">学币{{exchange_info.money}}元</text>
+      <text wx:if="{{ exchange_info.money != 0 && exchange_info.point != 0}}" style='color: #FD6C1E;'>、</text>
+      <text class='credit-learn' wx:if="{{ exchange_info.point != 0}}">学分{{exchange_info.point}}分</text>
+      <text wx:if="{{ exchange_info.point != 0}}" style='color:#FD6C1E;'>、</text>
+      <text class='credit-learn'>{{exchange_info.content_count}}门课程</text>
+    </view>
+    <view wx:if="{{exchange_info.type == 1}}">
+      <view class='icon-left'></view>
+      <view class='icon-right'></view>
+    </view>
+    <view class='parent' wx:if="{{exchange_info.type == 2 || exchange_info.type == 3}}">
+      <view class='parent-left'></view>
+      <view class='spot' wx:for="{{30}}" wx:key="index"></view>
+      <view class='parent-right'></view>
+    </view>
+    <view class='exchange-checkbox' wx:if="{{exchange_info.type == 2 && exchange_info.content_count != exchange_info.options.length}}">课程{{exchange_info.options.length}}选{{exchange_info.content_count}}</view>
+    <radio-group class="radio-group" bindchange="radioChange" wx:if="{{exchange_info.type == 2 && !is_show_checkbox}}">
+      <label class="radio" wx:for="{{exchange_info.options}}" wx:key="index">
+        <text></text>
+        <radio value="{{item.related_name}}" checked="{{item.checked}}" />{{item.related_name}}
+      </label>
+    </radio-group>
+    <checkbox-group class="radio-group" bindchange="radioChange" wx:if="{{exchange_info.type == 2 && is_show_checkbox}}">
+      <label class="radio" wx:for="{{exchange_info.options}}" wx:key="index">
+        <text></text>
+        <checkbox value="{{item.related_name}}" checked="{{item.checked}}" />{{item.related_name}}
+      </label>
+    </checkbox-group>
+    <button class='exchange-income' bindtap='handleIncome' wx:if="{{exchange_info.type == 2}}">收入囊中</button>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/exchange-close.png' class='exchange-close' wx:if="{{exchange_info.type == 3}}" bindtap='handleClose'></image>
+    <checkbox-group class="radio-group" bindchange="radioChange" wx:if="{{exchange_info.type == 3}}">
+      <label class="radio" wx:for="{{exchange_info.options}}" wx:key="index">
+        <text></text>
+        <checkbox value="{{item.related_name}}" disabled checked="{{item.checked}}" />{{item.related_name}}
+      </label>
+    </checkbox-group>
+    <button class='exchange-income' bindtap='handleIncome' wx:if="{{exchange_info.type == 3}}">收入囊中</button>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/exchange-close.png' class='exchange-close' wx:if="{{exchange_info.type == 3}}" bindtap='handleClose'></image>
+  </view>

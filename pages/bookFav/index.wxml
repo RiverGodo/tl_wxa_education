@@ -1,0 +1,58 @@
+<!--pages/bookFav/index.wxml-->
+<view style='min-height:100vh;background:#fafafa;'>
+<view class="fv-nav">
+  <view class="fv-nav-item" bindtap="handleChangeSubTab">课程</view>
+  <view class="fv-nav-item ml120" bindtap="handleChangeBookTab">图书</view>
+  <view class='active' animation="{{animationData}}"></view>
+</view>
+<view class="book-list" wx:if="{{idx == 1}}" bindtouchstart="touchstart" bindtouchmove="touchmove" data-id="1">
+  <view wx:if="{{isFavSubjectList.length === 0}}" class="no-data">
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/not-fav-subject.png'></image>
+    <view class='not-subject'>还没有收藏任何课程</view>
+  </view>
+  <!-- <view class="book-item" wx:if="{{isFavSubjectList.length > 0}}" wx:key="{{item.book_id}}" wx:for="{{isFavSubjectList}}" bindtap="handleDownload" data-item="{{item}}"> -->
+    <!-- <view class="book-photo">
+      <image style="width: 340rpx;height: 224rpx;" mode="scaleToFill" src="{{item.img_url ? item.img_url : 'https://sfile.tledu100.com/tl-book/wxa/images/tl.jpg'}}"></image>
+    </view>
+    <view class="book-info">
+      <view class="name overflow-ellipsis">{{item.title}}</view>
+      <view class="material overflow-ellipsis">
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/my-class-enclosure.jpg' style='width:30rpx;height:26rpx;margin-right:10rpx;'></image>
+        <text wx:if="{{item.has_ex != 1}}">无附件</text>
+        <text wx:if="{{item.has_ex == 1}}">增值资料</text>
+        <!-- <text wx:key="{{idx}}" wx:for="{{item.book_resource_base}}" wx:for-item="child" wx:for-index="idx">{{child.type_name ? child.type_name : '未知'}}（{{child.count}}） <text wx:if="{{item.book_resource_base.length != idx + 1}}">、</text></text> -->
+      <!-- </view> -->
+    <!-- </view> -->
+  <!-- </view> -->
+  <view style='padding-top:1rpx;'>
+    <class-item bookList="{{isFavSubjectList}}" is_show_price="{{is_show_price}}"/>
+  </view>
+</view>
+<view class="book-list" wx:if="{{idx === 2}}" bindtouchstart="touchstart" bindtouchmove="touchmove" data-id="2">
+  <view wx:if="{{isFavBookList.length === 0}}" class="no-data">
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/not-fav-book.png'></image>
+      <view class='not-subject'>还没有收藏任何图书</view>
+  </view>
+  <view class="book-item" wx:if="{{isFavBookList.length > 0}}" wx:key="{{item.book_id}}" wx:for="{{isFavBookList}}" bindtap="handleDownloadBook" data-item="{{item}}">
+    <view class="book-photo">
+      <image style="width: 170rpx;height: 224rpx" mode="scaleToFill" src="{{item.img_url ? item.img_url : ''}}"></image>
+    </view>
+    <view class="book-info">
+      <view class="name overflow-ellipsis">{{item.title}}</view>
+      <view class="material overflow-ellipsis">
+        <!-- <image src='{{item.img_url}}'></image> -->
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/my-class-enclosure.jpg' style='width:30rpx;height:26rpx;margin-right:10rpx;'></image>
+        <text wx:if="{{item.has_ex != 1}}">无附件</text>
+        <text wx:if="{{item.has_ex == 1}}">增值资料</text>
+        <!-- <text wx:key="{{idx}}" wx:for="{{item.book_resource_base}}" wx:for-item="child" wx:for-index="idx">{{child.type_name ? child.type_name : '未知'}}{{child.count}}份 <text wx:if="{{item.book_resource_base.length != idx + 1}}">、</text></text> -->
+      </view>
+    </view>
+  </view>
+</view>
+<!-- 返回顶部 -->
+<!-- <view class="go-top" wx:if="{{isVisibleButton}}" catchtap="gotoTop">
+  <image mode='aspectFit' src="https://sfile.tledu100.com/tl-book/wxa/images/goTop.png"></image>
+  <text>返回顶部</text>
+</view> -->
+</view>
+<view bindtap='handle'>返回</view>

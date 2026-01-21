@@ -1,0 +1,31 @@
+.error-container {
+  width: 250rpx;
+  border-radius: 10rpx;
+  background: rgba(0, 0, 0, 0.6);
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  margin-left: -125rpx;
+  margin-top: -250rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 99999;
+  overflow: hidden;
+  text-align: center;
+}
+
+.error-icon {
+  width: 100rpx;
+  height: 100rpx;
+  -webkit-filter: brightness(200%); /* Chrome, Safari, Opera */
+  filter: brightness(200%);
+}
+
+.error-msg {
+  margin: 20rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 30rpx;
+}

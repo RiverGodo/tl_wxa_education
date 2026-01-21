@@ -1,0 +1,46 @@
+<view class="book-item" data-item="{{item}}" wx:key="{{item.book_id}}" catchtap="gotoDetail" wx:for="{{bookList}}" style="{{recommend? 'box-shadow: 0 1px 10px 0 rgba(103,103,103,0.05);': ''}}">
+  <!--课程列表  -->
+  <view class="book-info">
+    <view class="name">
+      <text class="name-subject">{{item.subject_name}}</text>
+      <text>{{item.grade.name}}</text>
+      <text class='name-title'>{{item.title}}</text>
+    </view>
+    <view class='class-item-info' wx:if="{{!is_show_price}}">
+      <view style='display:flex;align-items:center;width:100%;'>
+        <view><image src='{{item.teacher_img_url || default_img_url}}' class='img-url'></image></view>
+        <view class="visit">
+          <text style='font-size:28rpx;color: #333333;'>{{item.teacher_name || '图书教育'}}</text>
+          <view class="visit-item">
+            <text >{{item.buy_count}}人报名</text>
+            <image style='margin-left:17rpx;' class="eye" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/visit.png"></image>
+            <text>{{item.read_count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class='class-item-info' wx:else>
+      <view style='display:flex;align-items:center;'>
+        <image src='{{item.teacher_img_url || default_img_url}}' class='img-url'></image>
+        <view>
+          <view style='font-size:28rpx;margin-bottom:8rpx'>{{item.teacher_name || '图书教育'}}</view>
+          <view class="visit">
+            {{item.buy_count}}人报名
+            <image class="eye" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/visit.png"></image>
+            <text>{{item.read_count}}</text>
+          </view>
+        </view>
+      </view>
+      <view class='show-price'>
+        <view class='subject-free' wx:if="{{is_show_price && item.price == 0}}">免费</view>
+        <view class='subject-price' wx:if="{{is_show_price && item.price != 0}}">￥{{item.price}} 
+          <text class='original-price'>￥{{item.original_price}}</text>
+        </view>
+        <view class='subject-price-credit' wx:if="{{item.point_price != 0}}">
+          <image src='https://sfile.tledu100.com/tl-book/wxa/images/subject-detail-credit.png'></image>学分抵
+        </view>
+      </view>
+    </view>
+
+  </view>
+</view>

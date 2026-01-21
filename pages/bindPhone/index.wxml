@@ -1,0 +1,18 @@
+<view class='content'>
+  <view class="window-background-color">
+    <view class="form-control">
+      <!-- <view style="flex:0 0 16%;">手机号:</view> -->
+      <input class="input" value="{{phone}}" bindinput="handleInputPhone" placeholder="输入手机号码" />
+      <button class="btn btn-default {{is_btn_hover ? 'btn-hover' : ''}}" loading="{{isLoadingSend}}" disabled="{{isLoadingSend}}" bindtap="handleSendMessage">{{sms}}</button>
+    </view>
+    <view class="form-control">
+      <!-- <view style="flex: 0 0 16%">验证码:</view> -->
+      <input class="input" bindinput="handleInputSmsCode" placeholder="输入6位验证码" placeholder-style="color:rgba(3,3,3,0.50)" />
+      <view class='small'>
+      </view>
+    </view>
+    <!-- <view class='explain'>为了正常使用教学服务，请绑定你的手机号，每个手机号只可与一个账号绑定</view> -->
+    <error-msg errorConfig="{{errorConfig}}"></error-msg>
+  </view>
+  <button class="btn-keep" loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleSubmit">保存</button>
+</view>

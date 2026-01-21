@@ -1,0 +1,21 @@
+<view class="comment">
+  <view class="body-container">
+    <view class="comment-title">
+      {{title}}
+    </view>
+  </view>
+
+  <view class="comment-input">
+    <view class="comment-wrap">
+      <textarea class="comment-textarea" bindinput="handleGetText" maxlength="200" auto-focus placeholder="请输入评论内容" placeholder-style="opacity: 0.5; font-size: 28rpx;letter-spacing:1.68rpx;" />
+      <view class="word-limit">{{textNum}}/200</view>
+    </view>
+  </view>
+
+  <view class="body-container">
+    <view class="comment-btn-area">
+      <button bindtap="handleSubmit" loading="{{isLoading}}" disabled="{{isLoading}}">提交</button>
+    </view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

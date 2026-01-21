@@ -1,0 +1,69 @@
+.wxSortPickerViewTemTags{
+  position: fixed;
+  top: 10px;
+  right: 0;
+  color: #444;
+  z-index: 999;
+}
+.wxSortPickerViewTemTag{
+  text-align: center;
+  padding: 4rpx;
+  font-size: 24rpx;
+}
+/* .wxSortPickerViewFixedTag{
+  position: fixed;
+  width: 100%;
+} */
+
+ .wxSortPickerViewTag{
+  background-color: #eee;
+  font-size: 28rpx;
+  color: #000;
+  height: 52rpx;
+  line-height: 52rpx;
+  padding: 0 5px 0 30rpx;
+}
+
+.wxSortPickerViewItem{
+  height: 40px;
+  line-height: 40px;
+  border-bottom: 1rpx solid #eee;
+  padding-left: 30rpx;
+  font-size: 30rpx;
+} 
+
+.wxSortPickerViewItem:active{
+  background:#eee;
+}
+
+
+.filter-tag {
+  position: fixed;
+  right: 0;
+  top: 140rpx;
+  height: 100vh;
+  width: 70rpx;
+  text-align: center;
+   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; 
+}
+
+.filter-tag-wrap {
+  letter-spacing: 0;
+  position: relative;
+  top: -40rpx;
+
+  font-size: 26rpx;
+  color: #8c9095;
+  /* background:#eee; */
+}
+
+.filter-tag-wrap view {
+   margin-bottom: 4rpx; 
+}
+
+.filter-tag-item{
+  margin-bottom: -6rpx;
+}

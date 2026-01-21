@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "学分明细",
+  "backgroundColor":"#eeeeee",
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

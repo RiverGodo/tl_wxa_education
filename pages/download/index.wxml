@@ -1,0 +1,35 @@
+<view class="download-item">
+	<view class="body-container">
+		<view class="download-container">
+			<view class="line-tite">
+				<view/>
+				<text>使用说明</text>
+			</view>
+			<view class="prompt">微信小程序不允许直接打开网页，请您点击复制链接按钮复制地址，打开浏览器在地址栏中粘贴访问。</view>
+			<view style="margin-top:20rpx;font-size: 28rpx; color: #8c9095;">下载链接30分钟之内有效！</view>
+			<view class="title">{{resName}}</view>
+		</view>
+	</view>
+	<view class="download-url">
+		<view>{{downloadUrl}}</view>
+	</view>
+	<view class="prompt" style="margin-top:23rpx;padding: 0 40rpx;">(备注：苹果手机自带浏览器不支持下载，请发送邮件保存至邮箱下载)</view>
+	<view class="btn-area">
+		<button bindtap="handleSetClipboard">复制链接</button>
+		<button bindtap="handleEmail">发送邮件</button>
+	</view>
+	<view>
+		<view class='exchange-mode' wx:if="{{is_show_email}}" bindtap='handleExchangeClose' />
+		<view class='exchange-subject' wx:if="{{is_show_email}}">
+			<image src='https://sfile.tledu100.com/tl-book/wxa/images/exchange-tbg.png' class='exchange-tbg' />
+			<view class='exchange-title'>发送邮箱</view>
+			<view class='exchange_border'>
+				<input placeholder="请输入邮箱号" value="{{email}}" bindinput="bindCodeInput"  />
+			</view>
+			<view class='exchange-ready' bindtap='exchange_code'>确定</view>
+			<image src='https://sfile.tledu100.com/tl-book/wxa/images/exchange-close.png' class='exchange-close' bindtap='handleExchangeClose' />
+		</view>
+	</view>
+
+</view>
+

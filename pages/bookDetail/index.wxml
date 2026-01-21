@@ -1,0 +1,263 @@
+<view class="book-detail">
+  <view style='height:520rpx;' wx:if="{{video_state}}">
+    <view class='is_fixed'>
+      <video class="video" src="{{video_url}}" autoplay style='position:absolute;left:0;top:0' bindtimeupdate="handleTimeUp" initial-time="{{currentTime}}"></video>
+      {{video_url}}
+    </view>
+  </view>
+  <view class="book">
+    <view class="book-photo" wx:if="{{!video_state}}">
+      <!--图书收藏按钮  -->
+      <view class="book-fav {{is_fav ? 'is-fav' : ''}}" bindtap="handleIsFav">
+        <image mode="aspectFill" src="{{is_fav ? 'https://sfile.tledu100.com/tl-book/wxa/images/book_like.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/book_unlike.png'}}"></image>
+        <text>收藏</text>
+      </view>
+      <!--验证通过之后显示的  -->
+      <view class="val-success" wx:if="{{bookDetail.has_verify_code > 0 && bookDetail.is_verify == 1}}">
+        <image class="val-success-icon" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/gou_white.jpg"></image> 已验证</view>
+      <view class="no-img" wx:if="{{!hiddenDefaultImg}}">
+        <view style="margin-top: 120rpx;">
+          <image style="width: 138rpx;height: 112rpx;" src="https://sfile.tledu100.com/tl-book/wxa/images/no_img.png"></image>
+        </view>
+        <view class="name">图书38套</view>
+      </view>
+      <!--图书详情页  -->
+      <view wx:if="{{bookDetail.book_type == 2}}" style="display: {{hiddenDefaultImg ? 'block' : 'none'}}; font-size:0px;">
+        <image style="width: 400rpx;height: 520rpx;" bindload="loadComplete" src="{{bookDetail.img_url ? bookDetail.img_url : 'https://sfile.tledu100.com/tl-book/wxa/images/tl.jpg' }}"></image>
+      </view>
+      <!--课程详情页  -->
+      <view wx:if="{{bookDetail.book_type == 3}}" style="display: {{hiddenDefaultImg ? 'block' : 'none'}}; font-size:0px;">
+        <image style="width: 750rpx;height: 450rpx;" bindload="loadComplete" src="{{bookDetail.img_url ? bookDetail.img_url : 'https://sfile.tledu100.com/tl-book/wxa/images/tl.jpg' }}"></image>
+      </view>
+      <view class="validate-state" wx:if="{{bookDetail.has_verify_code > 0 && bookDetail.is_verify == 0 && bookDetail.book_type == 2}}">
+        <text>图书正版{{book_type}}: {{bookDetail.has_verify_code == 1 ? '未验证' : ''}}{{bookDetail.has_verify_code == 2 ? '未兑换' : ''}}</text>
+      </view>
+      <view class="validate-state" wx:if="{{bookDetail.has_verify_code > 0 && bookDetail.is_verify == 0 && bookDetail.book_type == 3}}">
+        <text>{{book_type}}未兑换，请兑换后查看{{book_type}}内容</text>
+      </view>
+    </view>
+
+
+    <view class="book-info">
+      <view class='tag-bar'>
+        <view class='tag orang' wx:if="{{bookDetail.version_years && bookDetail.version_years > 0}}">{{bookDetail.version_years}}年</view>
+        <view class='tag purple'>{{bookDetail.gradeName}}</view>
+        <view class='tag pink'>{{bookDetail.subjectName}}</view>
+      </view>
+      <view class="book-name">{{bookDetail.title}}</view>
+      <!-- <view class="book-description">{{bookDetail.description}}</view> -->
+      <view class='bookWrap' wx:if="{{bookDetail.description != ''}}">
+        <view class='book-description' style="max-height: {{isShowExpandBtn ? 120 : null}}rpx;">
+          <rich-text class='ql-editor' nodes='{{bookDetail.description}}'></rich-text>
+        </view>
+        <view class='mask' style="display:{{isShowExpandBtn ? 'flex' : 'none'}};"></view>
+        <!-- <view class="expandBtn" bindtap="hanldeExpand">
+            <text>{{isShowExpandBtn ? '显示全部' : '收起'}}</text>
+          </view> -->
+      </view>
+      <!-- 增值 -->
+      <view class="book-material overflow-ellipsis" wx:if="{{bookRecource && bookRecource.length > 0}}">
+        <text style="opacity: 0.5">课程资料：</text>
+        <text bindtap="scrollLocation" data-item="{{child}}" wx:key="{{idx}}" wx:for="{{bookRecource}}" wx:if="{{child.type_id != 18}}" wx:for-item="child" wx:for-index="idx">
+          <text class="verify" >{{child.type_name ? child.type_name : '未知'}} ({{child.num}})</text>
+        <text wx:if="{{bookRecource.length != idx + 1}}" style="display:inline-block;margin-left: 20rpx"> </text>
+        </text>
+      </view>
+      <view class='book-info2' wx:if="{{bookDetail.citys.length > 0}}">
+        <view class='flex-row'>
+          <view class='flex-item'>适用地区：
+            <text wx:key="{{city.city_id}}" wx:for="{{bookDetail.citys}}" wx:for-item="city">{{city.name}}{{bookDetail.citys.length - 1 == index ? '' : '、'}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="book-visit">
+        <image class="eye" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/visit.png"></image>
+        <text>{{bookDetail.read_count}}</text>
+        <image class="comment" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/comment.png"></image>
+        <text>{{bookDetail.comment_count}}</text>
+      </view>
+    </view>
+  </view>
+  <view style="margin-top:24.6rpx">
+    <view class="no-resource" wx:if="{{bookDetail.has_ex == 1 && bookRecource.length == 0}}">
+      {{bookDetail.ex_tooltip||'课程资源正在准备中~'}}
+    </view>
+    <view class="no-resource" wx:if="{{bookDetail.has_ex == 0}}">
+      该{{book_type}}无增值资料~
+    </view>
+    <view wx:if="{{bookDetail.has_ex > 0}}" wx:key="resource_id" wx:for-inddex="idx" wx:for="{{bookRecource}}" style="margin-bottom: 20rpx" class="book-resource scroll-location{{item.type_id}}">
+      <view class="mp4-tip" wx:if="{{item.type_id == 9}}">
+        <text style="color: red">提醒：</text>{{book_type}}试卷目录序号后标“*”的配有听力音频，其他无听力。
+      </view>
+      <view class="book-content-title">
+        <view style="padding-left: 30rpx">
+          <text style="border-left: 8rpx solid #00A874;padding-left: 20rpx">{{item.type_name ? item.type_name : '未知'}}</text>
+        </view>
+        <view wx:if="{{item.downloadAll}}" data-item="{{item.downloadAll}}" style="padding-right: 30rpx;color: #00A874;font-size: 24rpx" bindtap="handleClickItem">
+          <image style="width:36rpx;height:30rpx;vertical-align:sub;" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/download_all.png">
+          </image>
+          <text>下载全部</text>
+        </view>
+      </view>
+      <view class="book-content-active" wx:if="{{child.is_all != 1}}" data-item="{{child}}" bindtap="handleClickItem" wx:for="{{item.book_resource}}" wx:key="{{item.resource_id}}" wx:for-item="child">
+        <view class="book-content-item">
+          <view class="book-item-detail">
+            <view class="book-item-title overflow-ellipsis">{{child.name}}
+              <text wx:if="{{child.state == 4}}">回放</text>
+            </view>
+            <view class="book-item-visit">
+              <image class="play icon-small" mode="aspectFit" src="{{child.type_id == 9 ? 'https://sfile.tledu100.com/tl-book/wxa/images/play.png' : 'https://sfile.tledu100.com/tl-book/wxa/images/visit.png'}}"></image>
+              <text>{{child.read_count}}</text>
+              <image class="download icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/download_state.png"></image>{{child.download_count}}
+              <image class="star icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/like.png"></image>
+              <text>{{child.fav_count}}</text>
+            </view>
+          </view>
+          <view class="go-next">
+            <image mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png" style="width:32rpx;height: 30rpx;position:relative;top:4rpx;"></image>
+          </view>
+        </view>
+      </view>
+      <view class="more" wx:if="{{item.isShowMore}}">
+        <text data-item="{{item}}" bindtap="handleMore">加载更多</text>
+      </view>
+    </view>
+  </view>
+  <!--评论区  -->
+  <view class="comment-list-box">
+    <view class="comment-container">
+      <view bindtap="handleLeaveWord" class='leave-word'>
+        <image mode="aspectFit" class="icon pen-icon" src="https://sfile.tledu100.com/tl-book/wxa/images/leave_word.png"></image>
+        <text>写评论</text>
+      </view>
+      <view class="write-comment" wx:if="{{commentList.length == 0}}">暂无评论，还不快去抢沙发！</view>
+      <view class="comment-list">
+        <view class="comment-item" wx:if="{{commentList.length > 0}}" wx:key="{{item.comment_id}}" wx:for="{{commentList}}">
+          <image class="avator" mode="aspectFill" src="{{item.avatar_url ? item.avatar_url : 'https://sfile.tledu100.com/tl-book/wxa/images/anonimity.jpg'}}"></image>
+          <view class="comment-content">
+            <view class="nameAndTime">
+              <view style="font-size:26rpx;">{{item.nickname}}</view>
+            </view>
+            <view class="comment-word">{{item.content}}</view>
+            <view class='comment-time'>{{item.create_time}}</view>
+            <view class="author-leave-word" wx:key="{{idx}}" wx:for-index="idx" wx:for="{{item.reply}}" wx:for-item="reply" wx:if="{{item.reply && item.reply.length > 0}}">
+              <view class="author-info">
+                <view>
+                  <text>管理员回复</text>
+                </view>
+                <view>{{reply.create_time}}</view>
+              </view>
+              <view class="author-word">
+                {{reply.content}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <!-- 输入评论内容 -->
+    <view class='comment-content-mode' wx:if="{{is_leave_comment}}" bindtap='handleCancel'></view>
+    <view class='comment-content-container' wx:if="{{is_leave_comment}}">
+      <view class='comment-content-header'>
+        <text>评论</text>
+        <text class="{{!is_send ? 'comment-send-before' : 'comment-send'}}" bindtap='handleSubmit'>发送</text>
+      </view>
+      <view class='leave-comment-content'>
+        <textarea placeholder='请输入评论内容' bindinput="handleGetText" show-confirm-bar="{{is_show_confirm}}" auto-height cursor-spacing='100' focus='{{focus}}'></textarea>
+      </view>
+    </view>
+  </view>
+  <!-- 弹出框 -->
+  <!-- 图书验证弹框 -->
+  <view class="modal" wx:if="{{isShowModal}}">
+    <view bindtap="close" class="modal-bg"></view>
+    <view class="modal-container">
+      <image mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/close.png" class="modal-close-btn" bindtap="close"></image>
+      <view class="modal-title">{{bookDetail.has_verify_code == 1 ? book_type+'验证' : '兑换'+book_type}}</view>
+      <view class="modal-input">
+        <input bindinput="handleGetInputValue" placeholder-class="modal-placeholder" placeholder="请输入防伪码" wx:if="{{bookDetail.has_verify_code == 1}}"></input>
+        <input bindinput="handleGetInputValue" placeholder-class="modal-placeholder" placeholder="请输入兑换码" wx:if="{{bookDetail.has_verify_code != 1}}"></input>
+      </view>
+      <view class="modal-button">
+        <button loading="{{isLoading}}" disabled="{{isLoading}}" bindtap="handleValidate">确定</button>
+      </view>
+      <view class="modal-notice">
+        <text>请确认绑定的{{book_type}}是否正确</text>
+      </view>
+    </view>
+  </view>
+  <view class="modal show-tip" wx:if="{{is_show_modal_bg}}">
+    <view bindtap="closeValRes" class="modal-bg" wx:if="{{!validateShowModal}}"></view>
+    <!-- 失败弹框 -->
+    <view class="modal-container" wx:if="{{!validateShowModal}}">
+      <view class="modal-title {{valRes.status == 1 ? '' : 'error-tip'}}">{{valRes.title}}</view>
+      <view class="modal-input">
+        <view wx:key="index" wx:for="{{valRes.content_arr}}">{{item}}</view>
+      </view>
+      <view class="modal-button">
+        <button bindtap="closeValRes">知道了</button>
+      </view>
+    </view>
+    <!-- 成功弹框 -->
+    <view class="modal-container-success" wx:if="{{validateShowModal}}">
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/book-verify-success.png'></image>
+      <view style='text-align:center;margin-top:200rpx;'>
+        <text class='add-credit'>+100 </text>
+        <text style='color:#030303;opacity:0.5;font-size:30rpx;'> 学分</text>
+      </view>
+      <view class="modal-title-success">学分奖励已存入您的账户</view>
+      <view class="modal-button-success">
+        <button bindtap="closeValResSuccess">知道了</button>
+      </view>
+    </view>
+    <!-- 获得优惠券的弹框 -->
+    <view class="modal2" wx:if="{{is_has_coupon}}">
+      <image src="https://sfile.tledu100.com/tl-book/wxa/images/zbyz-bg.png" alt="" class="success-bg"></image>
+      <image src="https://sfile.tledu100.com/tl-book/wxa/images/zbyz-close.png" alt="" class="zbyz-close" bindtap="handleCloseModal"></image>
+      <view class="get-coupon">获得<text>80</text>元优惠劵</view>
+      <view class="coupon-origin">已放入你的图书小程序账户</view>
+      <view class="discount-amount"><text>￥</text><text id="discount-amount">80</text></view>
+      <view class="coupon-title">经典物理300题</view>
+      <view class="limited-amount">满<text id="limited-amount">398</text>可用</view>
+      <view class="coupon-time">2019.01.16-2019.01.29</view>
+      <view class="get-coupon-btn" bindtap="handleCloseModal">知道了</view>
+    </view>
+  </view>
+  <!-- <view class="go-top" wx:if="{{isVisibleButton}}" catchtap="gotoTop">
+    <image mode='aspectFit' src="https://sfile.tledu100.com/tl-book/wxa/images/goTop.png"></image>
+    <text>返回顶部</text>
+  </view> -->
+  <!--验证 正版验证 在线统评 在线测评  有奖反馈  -->
+  <view class="fixed-footer">
+    <view class="fixed-footer-item" wx:if="{{bookDetail.questionnaire_id > 0}}" bindtap="gotoFeedback">有奖反馈</view>
+    <view catchtap="gotoOnlineExam" wx:if="{{subject_arr.length > 0 && bookDetail.has_online_test > 0}}" class="fixed-footer-item">
+      <picker style="width: 100%;" bindchange="bindPickerChange" range="{{subject_arr}}">
+        {{bookDetail.has_online_test == 1 ? "在线测评":""}} {{bookDetail.has_online_test == 2? "智能辅导":""}}
+      </picker>
+    </view>
+    <view bindtap="gotoOnlineExam" wx:if="{{subject_arr.length == 0 && bookDetail.has_online_test > 0}}" class="fixed-footer-item">
+      {{bookDetail.has_online_test == 1? "在线测评":""}} {{bookDetail.has_online_test == 2? "智能辅导":""}}
+    </view>
+    <view bindtap="onLineTongPing" data-item="{{bookDetail}}" wx:if="{{bookDetail.online_tp}}" class="fixed-footer-item">
+      在线统评
+    </view>
+    <view class="fixed-footer-item" wx:if="{{ bookDetail.has_verify_code > 0 && bookDetail.is_verify == 0 }}" bindtap="handleShowModal">{{bookDetail.has_verify_code == 1?"正版验证":"兑换"}}</view>
+    <!-- <view class="fixed-footer-item" wx:if="{{ bookDetail.has_verify_code > 0 && subject_arr.length == 0}}" bindtap="handleShowModal">{{bookDetail.has_verify_code == 1?"正版验证":"兑换"}}</view>  -->
+  </view>
+  <!-- <view wx:if="{{is_show_bind_phone}}">
+    <view class='bind-phone-mode' bindtap='handleClose'></view>
+    <view class='bind-phone'>
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/bind-phone.png'></image>
+      <view class='bind-phone-close' bindtap='closeBindPhone'>x</view>
+      <view class='bind-phone-title'>您还没有绑定手机号</view>
+      <view class='bind-phone-titles'>看课前要确定绑定了手机哦！</view>
+      <view class='go-to-bind-phone' bindtap='handleGoToBind'>去绑定
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/right-arrow.png' class='right-arrow'></image>
+        </view>
+    </view>
+  </view> -->
+  <error-msg errorConfig="{{errorConfig}}">
+
+  </error-msg>
+
+</view>

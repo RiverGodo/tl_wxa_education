@@ -1,0 +1,248 @@
+/* pages/basicUserInfo/index.wxss */
+
+.basic-user-info {
+  border-top: 1rpx solid #f5f5f5;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.basic-title {
+  height: 100rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 30rpx;
+  color: rgba(3, 3, 3, 0.5);
+  line-height: 100rpx;
+  padding-left: 30rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.basic-iden-tab {
+  padding: 40rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  border-bottom: 10rpx solid #f5f5f5;
+}
+
+.iden-tab {
+  width: 210rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 30rpx;
+  color: #030303;
+  text-align: center;
+  border-radius: 8rpx;
+  border: 1rpx solid #cdced3;
+}
+
+.iden-tab-active {
+  border: 1px solid #00a874;
+  color: #00a874;
+}
+
+.basic-student-tab {
+  padding: 40rpx 30rpx;
+  display: flex;
+  background-color: #fff;
+  border-bottom: 10rpx solid #f5f5f5;
+}
+
+.change-province {
+  height: 160rpx;
+  line-height: 160rpx;
+  padding: 0 30rpx;
+  font-size: 30rpx;
+  color: rgba(3, 3, 3, 0.5);
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2rpx solid #fafafa;
+}
+/* 弹框 */
+.mode_region {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+.choose_area {
+  height: 940rpx;
+  border-radius: 20rpx 20rpx 0 0;
+  background: #fff;
+  position: fixed;
+  bottom: -1000rpx;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.change-province-mode {
+  font-family: PingFangSC-Regular;
+  font-size: 36rpx;
+  color: #030303;
+  font-weight: 400;
+  text-align: center;
+  line-height: 104rpx;
+  padding: 0 4rpx;
+}
+
+.change-province-mode text{
+  line-height: 28rpx;
+  height: 28rpx;
+  margin-top: 30rpx;
+  margin-right: 30rpx;
+  font-size: 42rpx;
+  background-color: #fff;
+  color: #cdced3;
+  letter-spacing: 4rpx;
+  text-align: center;
+  float: right;
+  position: static;
+}
+
+.ready-change {
+  opacity: 0.5;
+  font-family: PingFangSC-Regular;
+  font-size: 26rpx;
+  color: #030303;
+  letter-spacing: 0;
+  padding: 0 4rpx;
+  font-weight: 600;
+  margin: 25rpx 0rpx;
+  padding-left: 40rpx;
+}
+
+.line {
+  height: 72rpx;
+  background: #fafafa;
+  line-height: 72rpx;
+  padding-left: 70rpx;
+  width: 100vw;
+  margin-left: -32rpx;
+  display: flex;
+  position: relative;
+}
+
+.selected_region {
+  font-size: 30rpx;
+  margin-right: 130rpx;
+}
+
+.unselected {
+  height: 72rpx;
+  font-family: PingFangSC-Regular;
+  font-size: 30rpx;
+  color: #00a874;
+  letter-spacing: 0;
+  box-sizing: border-box;
+  border-bottom: 3rpx solid #00a874;
+}
+
+.province-li {
+  font-size: 30rpx;
+  position: relative;
+  display: flex;
+}
+
+.province-city-li {
+  font-size: 30rpx;
+  position: relative;
+  height: 40rpx;
+  line-height: 40rpx;
+  margin-bottom: 40rpx;
+}
+
+.province-li image {
+  position: absolute;
+  right: 30rpx;
+  top: 4rpx;
+}
+
+.hot-province {
+
+}
+
+.hot-title {
+  opacity: 0.5;
+  font-family: PingFangSC-Regular;
+  font-size: 26rpx;
+  color: #030303;
+  margin-bottom: 60rpx;
+  padding-left: 40rpx;
+}
+
+.hot-provice-list {
+  padding-left: 70rpx;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  height: 134rpx;
+  align-items: flex-start;
+}
+
+.hot-provice-list text {
+  width: 160rpx;
+  font-size: 30rpx;
+  color: #030303;
+}
+
+.active {
+  position: absolute;
+  bottom: 0;
+  left: 250rpx;
+  width:100rpx;
+  border-radius: 10rpx;
+  border-bottom: 6rpx solid #00a874;
+}
+
+.selected_active {
+  color: #00A874;
+}
+
+.start-study {
+  width: 220rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  color: #00A874;
+  border: 2rpx solid #00A874;
+  border-radius: 50rpx;
+  font-size:30rpx;
+  margin: 0rpx auto;
+  background:#fff;
+  margin-top: 10rpx;
+}
+
+.province-li-view {
+  margin-bottom:40rpx;
+  position:relative;
+  left:-100rpx;
+  width:100vw;
+  padding-left:100rpx;
+  box-sizing:border-box;
+}
+
+.province-li-view:active {
+  background:#fafafa;
+}
+
+.province-li-view-active {
+  background:#fafafa;
+}
+
+.city-f {
+  color:#030303;
+  opacity:0.5;
+  font-size:26rpx;
+  margin-right:42rpx;
+  margin-left:40rpx;
+  position:relative;
+  z-index:100;
+}

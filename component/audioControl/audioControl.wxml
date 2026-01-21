@@ -1,0 +1,17 @@
+<wxs src="../../common/datetimeConverter.wxs" module="DTC" />
+
+<view class="audio-area">
+  <view class="progress">
+    <view class="time">{{DTC.secondformat(currentTime)}}</view>
+    <view class='progress-area'>
+      <progress style='margin-top:8px;' percent="{{progress}}" stroke-width="4" />
+      <image style="left:{{progressThumbLeftOffset}}px" catchtouchstart="handleTouchStart" catchtouchend='handleTouchEnd' catchtouchmove='handleTouchMove' src=" https://sfile.tledu100.com/tl-book/wxa/images/play_bar.png" class="progress-tag"></image>
+    </view>
+    <view class="time">{{DTC.secondformat(duration)}}</view>
+  </view>
+  <view class="audio-btn">
+    <image data-type="-1" bindtap="handleControlSpeed" style="width:60rpx;height:60rpx;margin-right:60rpx;" mode="aspectFit" src="{{ runRewind ? ' https://sfile.tledu100.com/tl-book/wxa/images/rewind.png' : ' https://sfile.tledu100.com/tl-book/wxa/images/rewind_active.png' }}"></image>
+    <image bindtap="handlePlayAudio" mode="aspectFit" src="{{isPlaying ? ' https://sfile.tledu100.com/tl-book/wxa/images/paused.png' : ' https://sfile.tledu100.com/tl-book/wxa/images/play-audio.png'}}" style="width:120rpx;height:120rpx;"></image>
+    <image data-type="1" bindtap="handleControlSpeed" style="width:60rpx;height:60rpx;margin-left:60rpx;" mode="aspectFit" src="{{ runFast ? ' https://sfile.tledu100.com/tl-book/wxa/images/fast_forward.png' : ' https://sfile.tledu100.com/tl-book/wxa/images/fast_forward_active.png'}}"></image>
+  </view>
+</view>

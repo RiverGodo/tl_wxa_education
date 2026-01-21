@@ -1,0 +1,40 @@
+/* pages/share/index.wxss */
+.bg {
+  position: relative;
+}
+.logo {
+  position: absolute;
+  top: 79rpx;
+  left: 40rpx;
+}
+.play {
+  width: 600rpx;
+  height: 380rpx;
+  position: absolute;
+  left: 75rpx;
+  top: 241rpx;
+  background: rgba(0,0,0,0.50);
+  border-radius: 15rpx;
+}
+.play image {
+  position: absolute;
+  left: 230rpx;
+  top: 120rpx;
+}
+.title {
+  font-size: 40rpx;
+  color: #FFFFFF;
+  letter-spacing: 0.33rpx;
+  line-height: 52rpx;
+  position: absolute;
+  left: 75rpx;
+  top: 657rpx;
+  width: 600rpx;
+}
+.share {
+  font-size: 42rpx;
+  color: #000000;
+  letter-spacing: 4.02rpx;
+  text-align: center;
+  margin-top: 200rpx;
+}

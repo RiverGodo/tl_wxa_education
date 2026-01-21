@@ -1,0 +1,156 @@
+/* pages/bookFav/index.wxss */
+/* 图书类表  */
+.fv-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.fv-nav-item {
+  height: 100%;
+  width: 120rpx;
+  text-align: center;
+  line-height: 100rpx;
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 1rpx;
+}
+
+.ml120 {
+  margin-left: 80rpx;
+}
+
+.active {
+  position: absolute;
+  bottom: 12rpx;
+  left: 224rpx;
+  width:100rpx;
+  border-radius: 10rpx;
+  border-bottom: 6rpx solid #00a874;
+}
+
+.book-list{
+  margin-top: 100rpx;
+}
+
+.book-list .no-data {
+  display:flex;
+  justify-content:center;
+  color:#9397AD;
+  font-size:30rpx;
+  opacity: 1;
+  margin-top:40rpx;
+  align-items:center;
+  flex-wrap:wrap;
+  padding-top: 78rpx;
+}
+
+.book-list .no-data image {
+  width: 358rpx;
+  height: 393rpx;
+}
+
+.not-subject {
+  width: 100vw;
+  text-align: center;
+}
+
+.book-item {
+  margin-bottom: 15rpx;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  padding-top: 30.4rpx;
+  padding-bottom: 30.4rpx;
+  padding-left: 20rpx;
+}
+
+.book-info {
+  height: 224rpx;
+  position: relative;
+}
+
+.book-photo {
+  float: left;
+  margin-right: 20rpx;
+}
+.tag {
+  border-radius:2rpx;
+  display:inline;
+  text-align:center;
+  font-size:20rpx;
+  padding:2rpx 8rpx 0 8rpx;
+  vertical-align:bottom;
+}
+.year {
+  color:#F5A623;
+  background:rgba(245,166,35,0.20);
+}
+.grade {
+  color:#5C9CE6;
+  background:rgba(71,130,189,0.2);
+  margin-left: 10rpx;
+}
+.subject {
+  color:#F87989;
+  background:rgba(248,121,137,0.20);
+  margin-left: 10rpx;
+}
+.name {
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 1rpx;
+  min-height: 84rpx;
+  padding-right: 15rpx;
+  position: relative;
+  line-height: 50rpx;
+  -webkit-line-clamp: 2;
+}
+
+.material {
+  opacity: 0.5;
+  font-size: 24rpx;
+  color: #030303;
+  letter-spacing: 0;
+  margin-top: 50rpx;
+  padding-right: 20rpx;
+  min-height: 60rpx;
+}
+
+.visit {
+  font-size: 28rpx;
+  color: #00a874;
+  letter-spacing: 0;
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  position: absolute; 
+  left: 365rpx;
+  bottom: 0; 
+}
+
+.go-top {
+  position: fixed;
+  bottom: 300rpx;
+  right: 10rpx;
+  width: 180rpx;
+  height: 50rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.go-top image {
+  width: 80rpx;
+  height: 80rpx;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 12rpx;
+}

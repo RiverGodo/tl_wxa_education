@@ -1,0 +1,65 @@
+<view>
+  <view class="fv-nav">
+    <view class="fv-nav-item" bindtap="handleChangeSubTab">听力</view>
+    <view class="fv-nav-item ml170" bindtap="handleChangeBookTab">资源</view>
+    <view class='active' animation="{{animationData}}"></view>
+  </view>
+  <view class="fv-list-container" bindtouchstart="touchstart" bindtouchmove="touchmove" data-id="1" wx:if="{{idx == 1}}">
+    <view wx:if="{{favListen.length == 0}}" class="no-data">没有找到内容~~</view>
+    <view class="fv-item-active" data-item="{{item}}" wx:key="{{item.resource_id}}" bindtap="handlecanview" wx:for="{{favListen}}">
+      <view class="fv-item">
+        <view class="fv-item-inner">
+          <view class="fv-item-title">{{item.resource_name}}</view>
+          <view class="fv-item-state">
+            <view class="fv-flex">
+              <image class="play icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/play.png"></image>{{item.read_count}}
+            </view>
+
+            <view class="fv-flex">
+              <image class="download icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/download_state.png"></image>{{item.download_count}}
+            </view>
+
+            <!-- <view class="state">
+              <image class="star icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/like.png"></image>{{item.fav_count}}
+            </view> -->
+          </view>
+        </view>
+        <view class="go-next">
+          <image mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png" style="width:32rpx;height: 30rpx;position:relative;top:4rpx;right:30rpx"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="fv-list-container" bindtouchstart="touchstart" bindtouchmove="touchmove" data-id="2" wx:if="{{idx == 2}}">
+    <view wx:if="{{favResourse.length == 0}}" class="no-data">没有找到内容~~</view>
+    <view class="fv-item-active" data-item="{{item}}" wx:key="{{item.resource_id}}" bindtap="handlecanview" wx:for="{{favResourse}}">
+      <view class="fv-item">
+        <view class="fv-item-inner">
+          <view class="fv-item-title">{{item.resource_name}}</view>
+          <view class="fv-item-state">
+            <view class="fv-flex">
+              <image class="play icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/visit.png"></image>{{item.read_count}}
+            </view>
+
+            <view class="fv-flex">
+              <image class="download icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/download_state.png"></image>{{item.read_count}}
+            </view>
+
+            <!-- <view class="state">
+              <image class="star icon-small" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/like.png"></image>{{item.fav_count}}
+            </view> -->
+          </view>
+        </view>
+        <view class="go-next">
+          <image mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/next.png" style="width:32rpx;height: 30rpx;position:relative;top:4rpx;right:30rpx"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- 返回顶部 -->
+  <!-- <view class="go-top" wx:if="{{isVisibleButton}}" catchtap="gotoTop">
+    <image mode='aspectFit' src="https://sfile.tledu100.com/tl-book/wxa/images/goTop.png"></image>
+    <text>返回顶部</text>
+  </view> -->
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

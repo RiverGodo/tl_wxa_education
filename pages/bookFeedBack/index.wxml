@@ -1,0 +1,160 @@
+<view class="book-feed-back-wrapper" style="height: {{screenHeight}}">
+  <view class="book-feed-back" wx:if="{{questionList.length > 0}}">
+    <view class="book-feed-item" wx:key="question_id" wx:for="{{questionList}}">
+      <view wx:if="{{item.type === 1 || item.type === 2 || item.type === 4}}">
+        <view class="book-feed-header">
+          <text class="book-feed-header-num">{{index+1}}.</text>
+          <text class="book-feed-header-content">
+            <text>
+              <text wx:if="{{item.type != 3}}" style="color: #d0021b">*</text>{{item.title}}</text>
+          <text class="book-option-multi" wx:if="{{item.type == 2}}">[多选题]</text>
+          <text class="book-option-multi" wx:if="{{item.type == 1}}">[单选题]</text>
+          <text class="book-option-multi" wx:if="{{item.type == 4}}">[单选+填空]</text>
+          </text>
+        </view>
+        <view class="book-feed-body">
+          <view class="option" wx:key="option_id" wx:if="{{item.type == 1 || item.type == 2 || (item.type == 4 && index != item.option_arr.length - 1)}}" bindtap="handleChecked" data-item="{{item}}" data-child="{{child}}" wx:for-item="child" wx:for="{{item.option_arr}}">
+            <view class="option-checked {{child.isChecked ? 'is-checked' : ''}}">
+              <image mode="aspectFill" style="width: 36rpx;height: 30rpx" wx:if="{{child.isChecked}}" src="https://sfile.tledu100.com/tl-book/wxa/images/answer_checked.png"></image>
+            </view>
+            <view style="flex: 1;">{{child.content}}</view>
+          </view>
+          <view wx:if="{{item.type == 4}}" style="padding: 20rpx 30rpx;">
+            <textarea wx:if="{{!rewardModal}}" class="book-feed-comment" bindinput="handleGetText" maxlength="200" data-item="{{item}}" placeholder="请输入评论内容" placeholder-style="font-size: 28rpx;letter-spacing:1.68rpx;" />
+          </view>
+        </view>
+      </view>
+      <view wx:else>
+        <view class="book-feed-header no-flex">
+          <view>{{index+1}}. {{item.title}}</view>
+          <view class="book-tip-info"> * 认真填写将更有机会获得年度反馈奖励！</view>
+        </view>
+        <view class="book-feed-body" style="padding: 20rpx 30rpx;">
+          <textarea wx:if="{{!rewardModal}}" class="book-feed-comment" bindinput="handleGetText" maxlength="200" data-item="{{item}}" placeholder="请输入评论内容" placeholder-style="font-size: 28rpx;letter-spacing:1.68rpx;" />
+        </view>
+      </view>
+    </view>
+    <view class="book-btn-area">
+      <button bindtap="handleSubmit" loading="{{answerSubmitLoading}}" disabled="{{answerSubmitLoading}}">提交</button>
+    </view>
+  </view>
+  <view class="modal" wx:if="{{feedBackModal}}">
+    <view bindtap="closeTip" class="modal-bg"></view>
+    <view class="modal-container feed-info">
+      <image mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/price_close.png" class="modal-close-btn" bindtap="closeTip"></image>
+      <image mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/price_info.png" class="price-info"></image>
+    </view>
+  </view>
+  <view class="modal" wx:if="{{rewardModal}}">
+    <view class="modal-bg"></view>
+    <view class="modal-container reward-container">
+      <view class="reward-bg">
+        <image class="reward-bg-img" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/price_bg.png"></image>
+        <view class="reward-info">{{ isGetReward ? '提交成功，您有1次翻牌机会！' : '提交成功，您有0次翻牌机会！' }}</view>
+        <view class="cards {{steps[0] ? 'init-position-style' : ''}}">
+          <!-- <view wx:for="{{rewardList}}" wx:for-index="idx" wx:key="{{item}}" class="card-plan">
+            <image wx:if="{{rotatedCard != idx}}" class="card-img {{currentCard == idx ? 'rolling-card' : ''}}" data-item="{{idx}}" bindtap="rotateCard" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/card_back.png"></image>
+            <view wx:if="{{rotatedCard == idx}}" class="reward-card">
+              <image mode="aspectFill" class="reward-card-bg" src="https://sfile.tledu100.com/tl-book/wxa/images/flow.png"></image>
+              <image mode="aspectFill" wx:if="{{rotatedCard == idx}}" class="reward-selected-icon" src="https://sfile.tledu100.com/tl-book/wxa/images/selected.png"></image>
+              <view class="reward-card-content">
+                <image class="cry-icon" mode="aspectFit" src="{{rewardCurrentImg}}"></image>
+                <view class="reward-name">{{rewardName}}</view>
+              </view>
+            </view>
+          </view> -->
+          <image wx:for="{{6}}" wx:key="{{item}}" wx:if="{{currentCard != -1}}" class="card-img {{currentCard == index ? 'rolling-card' : ''}}" data-item="{{index}}" bindtap="rotateCard" mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/card_back.png"></image>
+          <view wx:for="{{rewardList}}" wx:key="item.id" wx:if="{{currentCard == -1}}" class="reward-card">
+            <image mode="aspectFill" class="reward-card-bg" src="https://sfile.tledu100.com/tl-book/wxa/images/flow.png"></image>
+            <image mode="aspectFill" wx:if="{{rotatedCard == index}}" class="reward-selected-icon" src="https://sfile.tledu100.com/tl-book/wxa/images/selected.png"></image>
+            <view class="reward-card-content" v-if="{{item.isSelect}}">
+              <image class="cry-icon" mode="aspectFit" src="{{item.imgsrc}}"></image>
+              <view class="reward-name">{{item.title}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="reward-msg">
+          <view class="reward-assign" wx:if="{{steps[0]}}">
+          </view>
+          <view class="reward-tel-fare" wx:if="{{steps[1]}}">
+            <view>{{isGet ? '您已成功领取' : '恭喜获得'}}
+              <text style="color:#F16B31;">{{rewardName}}</text>
+            </view>
+            <view class="mt30 tel-wrapper" wx:if="{{!isDone}}">
+              <view class='tel-input'>
+                <input placeholder="请输入手机号领取" bindinput="handleGetPhone" />
+                <button bindtap="handleGetPresent">确定</button>
+              </view>
+              <view class='mt10 ft12' wx:if="{{rewardId !== 1}}">
+                <text class="get-info" bindtap="handleGetInfo">领取说明(点击查看领取说明)</text>
+              </view>
+            </view>
+            <view class="mt30 text-left ft12" wx:if="{{isDone}}">
+            {{ !isFare ? '流量如未到账，请耐心等待。您亦获得“年度优质反馈”评选资格。优胜者由我方以公众号推送消息或短信联系的方式进行通知，敬请期待！' : '话费如未到账，请耐心等待。您亦获得“年度优质反馈”评选资格。优胜者由我方以公众号推送消息或短信联系的方式进行通知，敬请期待！'}}
+            </view>
+          </view>
+          <view class="reward-tel-fare" wx:if="{{steps[2]}}">
+            <view>{{rewardName}}</view>
+            <view class="mt30 text-left ft12">
+              {{ isLog ? '流量如未到账，请耐心等待。您亦获得“年度优质反馈”评选资格。优胜者由我方以公众号推送消息或短信联系的方式进行通知，敬请期待！' : '您已获得“年度优质反馈”评选资格。优胜者由我方以公众号推送消息或短信联系的方式进行通知，敬请期待！'}}
+            </view>
+          </view>
+          <view class="reward-tel-fare coupon" wx:if="{{steps[3]}}">
+            <view>恭喜获得
+              <text style="color:#F16B31;">{{rewardName}}</text>
+            </view>
+            <view class="textCenter ft12" style="margin-top: 10rpx">
+              复制链接在浏览器打开领取
+            </view>
+            <view class="textCenter coupon-url">
+              {{couponUrl}}
+            </view>
+            <view class="copy-btn-wrap">
+              <button bindtap="handleSetClipboard">复制</button>
+              <text class="ft12 get-info" style="color:blue" bindtap="handleGetInfo">领取说明(点击查看领取说明)</text>
+            </view>
+            <!-- <view class='mt10 ft12' wx:if="{{rewardId !== 1}}">
+                <text class="get-info" bindtap="handleGetInfo">领取方式(点击查看领取说明)</text>
+            </view> -->
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="modal" wx:if="{{rewardResultModal}}">
+    <view bindtap="closeResultTip" class="modal-bg"></view>
+    <view class="modal-container" bindtap="closeResultTip">
+      <view class="reward-result-wrapper show-animation">
+        <image mode="aspectFill" src="https://sfile.tledu100.com/tl-book/wxa/images/shine_bg.png" class="reward-result-img"></image>
+        <view class="reward-result-content">
+          <image mode="aspectFit" class="result-item-bg" src="https://sfile.tledu100.com/tl-book/wxa/images/result_item_bg.png"></image>
+          <image class="cry-icon-big" mode="aspectFit" src="{{rewardCurrentImg}}"></image>
+          <view class="reward-name">{{rewardName}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="modal" wx:if="{{getInfo}}">
+    <view bindtap="closeGetInfo" class="modal-bg"></view>
+    <view class="{{getInfo ? 'fadeIn' : ''}} modal-container bind-phone">
+      <view wx:if="{{rewardId == 2 || rewardId == 3}}">
+        <view class="explain-title">领取说明：</view>
+        <view class="explain">1. 本奖品不得转让，不能兑换现金。</view>
+        <view class="explain">2. 话费充值48小时内到账，到账后即刻生效。</view>
+        <view class="explain">3. 四川联通用户1元话费暂不支持充值；湖北联通用户1元、5元话费暂不支持充值。</view>
+      </view>
+      <view wx:if="{{rewardId == 4}}">
+        <view class="explain-title">领取说明：</view>
+        <view class="explain">1. 本奖品不得转让，不能兑换现金。</view>
+        <view class="explain">2. 仅限移动、联通用户领取。暂不支持电信用户。</view>
+        <view class="explain">3. 同一规格流量包每月最多叠加3次，个别套餐限制使用。</view>
+      </view>
+      <view wx:if="{{rewardId == 14 || rewardId == 15}}">
+        <view class="explain-title">领取说明：</view>
+        <view class="explain">• 本优惠券仅可领取1次。</view>
+        <view class="explain">• 优惠券仅限图书38套官方旗舰店（京东）购买图书使用。</view>
+      </view>
+      <error-msg errorConfig="{{errorConfig}}"></error-msg>
+    </view>
+  </view>
+</view>

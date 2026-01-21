@@ -1,0 +1,31 @@
+<view class="book-item" data-item="{{item}}" wx:key="{{item.book_id}}" catchtap="gotoDetail" wx:for="{{bookList}}" hover-class="book-item-hover">
+  <view class="book-photo">
+    <image lazy-load="{{true}}" style="width: 170rpx;height: 224rpx;" mode="aspectFit" src="{{item.img_url}}"></image>
+  </view>
+  <view class="book-info">
+    <view class='tags'>
+      <view class='tag orang' wx:if="{{item.version_years && item.version_years > 0}}">{{item.version_years}}年</view>
+      <view class='tag purple' wx:if="{{item.grade.name}}">{{item.grade.name}}</view>
+      <view class='tag pink' wx:if="{{item.subject_name}}">{{item.subject_name}}</view>
+    </view>
+    <view class="name overflow-ellipsis" hover-class='none'>{{item.title}}</view>
+    <!-- <view class="description">{{item.description ? item.description : '图书暂无描述'}}</view>  -->
+    <!-- <rich-text class="ql-editor">{{item.description ? item.description : '图书暂无描述'}}</rich-text> -->
+    <view class="material">
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/my-class-enclosure.jpg' style='width:30rpx;height:26rpx;margin-right:10rpx;'></image>
+      <!-- <text wx:for="{{item.resource}}" wx:for-item="child" wx:key="index">{{child ? child+ '、' : ''}}</text> -->
+      <text>{{item.has_ex > 0 ? '增值资料' : ''}}</text>
+      <text>{{item.has_ex && item.has_online_test > 0 ? ' 、' : ''}}{{item.has_online_test == 1 ? '在线测评' : ''}}{{item.has_online_test == 2 ? '智能辅导' : ''}}</text>
+      <text>{{item.canfeedback > 0  && item.has_ex > 0 || item.has_online_test > 0? ' 、' : ''}}{{item.canfeedback > 0 ? '有奖反馈' : ''}}</text>
+      <text>{{item.isShowType ? '' : '无附件'}}</text>
+    </view>
+    <view class='bottom-bar'>
+      <view class="visit">
+        <image class="eye" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/visit.png"></image>
+        <text>{{item.read_count}}</text>
+        <image class="comment" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/comment.png"></image>
+        <text>{{item.comment_count}}</text>
+      </view>
+    </view>
+  </view>
+</view>

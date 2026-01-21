@@ -1,0 +1,10 @@
+{
+  "navigationBarBackgroundColor": "#37363D",
+  "navigationBarTextStyle": "black",
+  "navigationBarTitleText": "填写身份信息",
+  "backgroundColor": "#fff",
+  "backgroundTextStyle": "light",
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

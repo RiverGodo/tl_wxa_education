@@ -1,0 +1,258 @@
+.my-book {
+  background: #fafafa;
+  overflow: auto;
+  min-height: 100vh;
+  z-index: 100;
+  background: #fff;
+  padding-bottom: 100rpx;
+  background-color: #f5f5f5;
+}
+
+.fv-item-active:active {
+  background: #eee;
+}
+
+.fv-nav-item {
+  height: 100%;
+  width: 120rpx;
+  text-align: center;
+  line-height: 100rpx;
+  font-size: 30rpx;
+  color: #030303;
+  letter-spacing: 1rpx;
+}
+
+.active {
+  position: absolute;
+  bottom: 16rpx;
+  left: 224rpx;
+  width:100rpx;
+  border-radius: 10rpx;
+  border-bottom: 6rpx solid #00a874;
+}
+
+.fv-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 140rpx;
+  margin-left: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.ml120 {
+  margin-left: 80rpx;
+}
+
+/* 图书类表  */
+
+.book-list {
+  margin-top: 32rpx;
+}
+
+.book-list .no-data {
+  display:flex;
+  justify-content:center;
+  color:#9397AD;
+  font-size:30rpx;
+  opacity: 1;
+  margin-top:40rpx;
+  align-items:center;
+  flex-wrap:wrap;
+  padding-top: 78rpx
+}
+
+.book-list .no-data image {
+  width: 358rpx;
+  height: 393rpx;
+}
+
+.not-subject {
+  width: 100vw;
+  text-align: center;
+}
+
+.book-item {
+  width: 690rpx;
+  height: 250rpx;
+  position: relative;
+  left: 30rpx;
+  overflow: hidden;
+  background: #fff;
+  padding-top: 38rpx;
+  padding-bottom: 44rpx;
+  padding-left: 32rpx;
+  border-bottom: 1rpx solid #eee;
+  margin-bottom: 30rpx;
+  padding-right: 30rpx;
+  box-sizing: border-box;
+  border-radius: 10rpx;
+}
+
+.book-info {
+  position: relative;
+  width:660rpx;
+  height:250rpx;
+  background-color:#fff;
+  padding-right:30rpx;
+  box-sizing:border-box;
+}
+
+.book-photo {
+  float: left;
+  margin-right: 20rpx;
+  height: 224rpx;
+}
+
+.tag {
+  border-radius: 2rpx;
+  display: inline;
+  text-align: center;
+  font-size: 20rpx;
+  padding: 2rpx 8rpx 0 8rpx;
+  vertical-align: bottom;
+}
+
+.year {
+  color: #f5a623;
+  background: rgba(245, 166, 35, 0.20);
+}
+
+.grade {
+  color: #5c9ce6;
+  background: rgba(71, 130, 189, 0.2);
+  margin-left: 10rpx;
+}
+
+.subject {
+  color: #f87989;
+  background: rgba(248, 121, 137, 0.20);
+  margin-left: 10rpx;
+}
+
+.name {
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 1rpx;
+  position: relative;
+  width: 640rpx;
+  display: flex;
+  align-items: center;
+}
+
+.name text {
+  border: 2rpx solid #00a874;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #00a874;
+  display: inline-block;
+  width: 60rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  text-align: center;
+  margin-right: 12rpx;
+}
+
+.name .name-subject {
+  width: 30rpx;
+  height: 30rpx;
+  border: 2rpx solid #00a874;
+  border-radius: 8rpx;
+  display: inline-block;
+  color: #fff;
+  background-color: #00a874;
+}
+
+.name .name-title {
+  max-width: 510rpx;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.portrait {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  margin-right: 28rpx;
+}
+
+.material {
+  font-size: 24rpx;
+  color: #a1a1a1;
+  letter-spacing: 0;
+  margin-top: 30rpx;
+  padding-right: 20rpx;
+  min-height: 60rpx;
+  display:flex;
+  align-items:top;
+}
+
+.visit {
+  font-size: 28rpx;
+  color: #00a874;
+  letter-spacing: 0;
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 365rpx;
+  bottom: 0;
+}
+
+.book-info-btm {
+  font-size: 28rpx;
+  color: #333333;
+  margin-top: 36rpx;  
+}
+
+.book-info-portrait {
+  display: flex;
+  align-items: center;
+}
+
+.video-icon {
+  width: 28rpx;
+  height: 22rpx;
+  margin-right: 14rpx;
+}
+
+.count-study {
+  font-size: 28rpx;
+  color: #8A8A8A;
+  margin-top: 8rpx;
+}
+
+.count-study image {
+  width: 30rpx;
+  height: 30rpx;
+  vertical-align: middle;
+  margin-right: 12rpx;
+}
+
+.book-is-verify {
+  width:179rpx;
+  height:141rpx;
+  position: absolute;
+  right: 30rpx;
+  bottom: 0;
+}
+
+.go-top {
+  position: fixed;
+  bottom: 300rpx;
+  right: 10rpx;
+  width: 180rpx;
+  height: 50rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.go-top image {
+  width: 80rpx;
+  height: 80rpx;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 12rpx;
+}

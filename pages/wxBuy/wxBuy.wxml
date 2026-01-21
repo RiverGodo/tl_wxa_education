@@ -1,0 +1,85 @@
+<!--pages/wxBuy/wxBuy.wxml-->
+<view class='page'>
+  <view class='title'>
+    <view class='exam_title'>{{bookDetail.title}}</view>
+    <view class='price'>￥{{bookDetail.original_price}}</view>
+  </view>
+  <view class='wx-pay'>
+    <text>支付方式</text>
+    <view style='float:right'>
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/icon_wx_pay.png'></image>
+      <text>微信支付</text>
+    </view>
+  </view>
+  <!-- author wsq 18.12.27新加优惠券 -->
+  <view class='coupon' bindtap='handleGetCoupon'>
+    <view>优惠券</view>
+    <view style='display:flex;align-items:center;'>
+      <view>{{couponInfo.limited_amount ? '优惠 ' + couponInfo.discount_amount+'元':'暂无优惠券哦'}}</view> 
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/change-coupon-next.png'></image>
+    </view>
+  </view>
+  <view class='credit'>
+    <view class='credit-total'>
+      <text style='margin-right:30rpx;'>学分</text>
+      <text style='margin-right:192rpx;'>共 {{pointInfo.user_point}} 学分</text>
+    </view>
+    <view class='credit-explain' wx:if="{{bookDetail.point_price != 0}}">
+      <text>可用</text>
+      <text class='credit-explain-color'> {{pointInfo.book_point}} </text> <text>学分，抵</text>
+      <text class='credit-explain-color'> {{pointInfo.book_point/100}} </text>
+      <switch class='credit-switch' bindchange="handleBindChange"></switch>
+    </view>
+    <view class='credit-explain' wx:if="{{bookDetail.point_price == 0}}">
+      <text style='color:red'>本课不能使用学分抵扣</text>
+    </view>
+    <view class='credit-tag' wx:if="{{is_change_off}}">
+      <text>使用</text>
+      <input type='number' class='credit-total-add-reduce' value="{{pointInfo.can_use_point}}" bindinput='handleBindInput' />
+      <text>学分，</text>
+      <text class='credit-deduct'>抵{{pointInfo.can_use_point/100}}</text>
+    </view>
+  </view>
+  <view class='price-credit-explain'>
+    <view class='origin-price-explain'>
+      <text>商品价格</text>
+      <text class='price-explain-right'>¥{{bookDetail.original_price}}</text>
+    </view>
+    <view class='special-explain'>
+      <text>促销优惠</text>
+      <text class='special-explain-right'>-¥{{bookDetail.original_price-bookDetail.price}}</text>
+    </view>
+    <view class='credit-explain-off' wx:if="{{is_change_off}}">
+      <text>学分抵扣</text>
+      <text class='credit-explain-off-right'>-¥{{pointInfo.can_use_point/100}}</text>
+    </view>
+    <!-- author wsq 18.12.27新加优惠券 -->
+    <view class='credit-explain-off' wx:if="{{couponInfo.coupon_name}}">
+      <text>优惠券</text>
+      <text class='credit-explain-off-right'>-¥{{couponInfo.discount_amount}}</text>
+    </view>
+  </view>
+  <view class='footer-buy'>
+    <view class='real-pay'>实付款：
+      <text wx:if="{{is_change_off}}">{{bookDetail.price-pointInfo.can_use_point/100}}</text>
+      <text wx:if="{{!is_change_off}}">{{bookDetail.price}}</text>
+    </view>
+    <view bindtap='handlebuy' class='ready-pay'>确认支付</view>
+  </view>
+  <!-- 选择优惠券 -->
+  <view class='share-madel' bindtap='handleCouponClose' wx:if="{{is_show_madel}}"></view>
+  <view class='coupon-content' wx:if="{{is_show_coupon}}">
+    <view class='coupon-title-name'>
+      <view>优惠券</view>
+      <view class='coupon-title-close' bindtap='handleCouponClose'>X</view>
+    </view>
+    <view>
+      <view class='is-change-coupon'>
+        <view class='change-coupon' bindtap='handleChangeUseCoupon' data-ids="1">可用优惠券({{my_couponList_length}})</view>
+        <view class='change-coupon' bindtap='handleChangeUseCoupon' data-ids="2">不可用优惠券({{not_coupon_length}})</view>
+      </view>
+      <view class='change-coupon-active' animation="{{animationData}}"></view>
+    </view>
+    <coupon-item myCouponList="{{myCouponList}}" is_get_coupon="{{is_get_coupon}}" bindmyevent="getCouponId"></coupon-item>
+  </view>
+</view>

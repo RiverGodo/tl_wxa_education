@@ -1,0 +1,43 @@
+<view class='order-detail-content'>
+  <view class='order-titlt'>
+    <view class='order-num'>订单编号：{{order_id}}</view>
+    <view class='order-name'>{{orderDetail.curriculum_name}}</view>
+    <view class='order-price'>￥{{orderDetail.price == 0 ? '免费' : orderDetail.price}}</view>
+  </view>
+  <!-- 支付方式 -->
+  <view class='pay-type' wx:if="{{is_show_price && orderDetail.order_state == 1}}">
+    <view>支付方式</view>
+    <view class='wx-pay'>
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/icon_wx_pay.png'></image>
+      微信支付
+    </view>
+  </view>
+  <!-- 兑换码 -->
+  <view class='pay-type' wx:if="{{!is_show_price && orderDetail.code}}">
+    <view>兑换码</view>
+    <view>QW123456789C</view>
+  </view>
+  <!-- 商品详情 -->
+  <view class='order-detail' wx:if="{{is_show_price}}">
+    <view class='order-detail-item'>
+      <view>商品价格</view>
+      <view>¥{{orderDetail.original_price}}</view>
+    </view>
+    <view class='order-detail-item'>
+      <view>促销优惠</view>
+      <view>-¥{{orderDetail.original_price - orderDetail.price}}</view>
+    </view>
+    <view class='order-detail-item'>
+      <view>学分抵扣</view>
+      <view>-¥{{orderDetail.pay_point/100}}</view>
+    </view>
+    <view class='order-detail-item'>
+      <view>优惠券</view>
+      <view>¥{{orderDetail.discount_amount}}</view>
+    </view>
+    <view class='order-detail-item real'>
+      <view>实付款</view>
+      <view class='real-price'>¥{{orderDetail.pay_price}}</view>
+    </view>
+  </view>
+</view>

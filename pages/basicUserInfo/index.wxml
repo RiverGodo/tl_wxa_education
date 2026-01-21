@@ -1,0 +1,94 @@
+<!--pages/basicUserInfo/index.wxml-->
+<view class='basic-user-info'>
+  <view class='basic-title'>请选择你的身份以提供最佳服务</view>
+  <view class='basic-iden-tab'>
+    <view class="iden-tab {{is_change_tab == 1 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTab' data-item="1">学生</view>
+    <view class="iden-tab {{is_change_tab == 2 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTab' data-item="2">家长</view>
+    <view class="iden-tab {{is_change_tab == 3 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTab' data-item="3">老师</view>
+  </view>
+  <view class='student-and-parent' wx:if="{{is_student_show}}">
+    <view wx:if="{{is_student_show}}">
+      <view class='basic-title'>请选择{{user_name}}学习阶段</view>
+      <view class='basic-student-tab'>
+        <view class="iden-tab {{is_change_student == 1 ? 'iden-tab-active' : ''}}" bindtap='handleChangeStudent' data-item="1" style='margin-right:30rpx;'>初中</view>
+        <view class="iden-tab {{is_change_student == 2 ? 'iden-tab-active' : ''}}" bindtap='handleChangeStudent' data-item="2">高中</view>
+      </view>
+    </view>
+    <view wx:if="{{is_time_show}}">
+      <view class='basic-title'>请选择{{user_name}}{{grade}}时间</view>
+      <view class='basic-iden-tab'>
+        <view class="iden-tab {{is_change_time == year ? 'iden-tab-active' : ''}}" bindtap='handleChangeTime' data-item="{{year}}">{{year}}</view>
+        <view class="iden-tab {{is_change_time == year+1 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTime' data-item="{{year+1}}">{{year+1}}</view>
+        <view class="iden-tab {{is_change_time == year+2 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTime' data-item="{{year+2}}">{{year+2}}</view>
+      </view>
+    </view>
+    <view style='margin-top: 12rpx;' wx:if="{{is_change_student_area}}">
+      <view class='basic-title'>请选择{{user_name}}所在地区</view>
+      <view class='change-province' catchtap='handleChangeYourArea'>
+        <text>{{change_area}}</text>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/next.png' style='width:24rpx;height:32rpx;'></image>
+      </view>
+    </view>
+  </view>
+  <view class='teacher' wx:if="{{is_teacher_show}}">
+    <view class='basic-title'>请选择你感兴趣的学习阶段</view>
+    <view class='basic-student-tab'>
+      <view class="iden-tab {{is_change_teacher == 1 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTeacher' data-item="1" style='margin-right:30rpx;'>初中</view>
+      <view class="iden-tab {{is_change_teacher == 2 ? 'iden-tab-active' : ''}}" bindtap='handleChangeTeacher' data-item="2">高中</view>
+    </view>
+    <view style='margin-top: 12rpx;' wx:if="{{is_change_area}}">
+      <view class='basic-title'>请选择你的所在地区</view>
+      <view class='change-province' catchtap='handleChangeYourArea'>
+        <text>{{change_area}}</text>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/next.png' style='width:24rpx;height:32rpx;'></image>
+      </view>
+    </view>
+  </view>
+  <view style='padding: 20rpx 0' id='start-study'>
+    <view class='start-study' wx:if="{{is_study}}" bindtap='handleStartStudy'>开始学</view>
+  </view>
+  <!-- 选择地区弹框 -->
+  <view class="mode_region" wx:if="{{show_region}}" catchtap='handleClose'></view>
+  <view class="choose_area" animation="{{animationInfo}}">
+    <view class='change-province-mode'>选择省份/地区
+      <text catchtap='handleClose'>×</text>
+    </view>
+    <view wx:if="{{!hot_city}}" style='padding-left:40rpx;'>
+      <view class='ready-change'>已选择</view>
+      <view class="line">
+        <view class="selected_region {{show_province ? 'selected_active': ''}}" bindtap='handleChangeCityTab' data-item="1">{{region_a}}</view>
+        <view class="selected_region {{show_city ? 'selected_active': ''}}" bindtap='handleChangeCityTab' data-item="2">{{region_b}}</view>
+        <view class='active' animation="{{animationData}}"></view>
+      </view>
+    </view>
+    <view class='hot-province' wx:if="{{hot_city}}">
+      <view class='hot-title'>热门城市</view>
+      <view class='hot-provice-list'>
+        <text catchtap='handleChangeHotCity' wx:for="{{hot_city_list}}" wx:key="index" data-item='{{item}}'>{{item.city_name}}</text>
+      </view>
+    </view>
+    <view class='ready-change'>{{change_city}}</view>
+    <view style="overflow: auto;height: 500rpx" wx:if="{{show_province}}">
+      <view wx:for="{{province_list}}" class='province-li' wx:key="city_id">
+        <text class='city-f'>{{item.city_f}}</text>
+        <view style='width:90%'>
+          <view wx:for="{{item.city_list}}" wx:key="index" wx:for-item="child" class="province-li-view {{child.is_show ? 'province-li-view-active' : ''}}" catchtap='handleChangeHotProvice' data-item="{{child}}">
+            <text>{{child.city_name}}</text>
+            <image style='width:30rpx;height:28rpx;' src='https://sfile.tledu100.com/tl-book/wxa/images/select.png' wx:if="{{child.is_show}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{show_city}}" class='province-ul'>
+      <view wx:for="{{city_list}}" class='province-li' wx:key="city_id">
+        <text class='city-f'>{{item.city_f}}</text>
+        <view style='width:90%'>
+          <view wx:for="{{item.city_list}}" wx:key="index" wx:for-item="child" class="province-li-view {{child.is_show ? 'province-li-view-active' : ''}}" data-item="{{child}}" bindtap='handleChangeCity'>
+            <text>{{child.city_name}}</text>
+            <image style='width:30rpx;height:28rpx;' src='https://sfile.tledu100.com/tl-book/wxa/images/select.png' wx:if="{{child.is_show}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

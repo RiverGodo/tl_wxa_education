@@ -1,0 +1,463 @@
+{
+  "description": "项目配置文件。",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "useMultiFrameRuntime": false,
+    "useApiHook": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useIsolateContext": true,
+    "useCompilerModule": true,
+    "userConfirmedUseCompilerModuleSwitch": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "enhance": false,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.0.2",
+  "appid": "wx74cebc4f1ec7824a",
+  "projectname": "%E5%B0%8F%E5%B0%8F%E5%9B%BE%E4%B9%A6",
+  "simulatorType": "wechat",
+  "simulatorPluginLibVersion": {},
+  "condition": {
+    "search": {
+      "list": []
+    },
+    "conversation": {
+      "list": []
+    },
+    "plugin": {
+      "list": []
+    },
+    "game": {
+      "list": []
+    },
+    "miniprogram": {
+      "list": [
+        {
+          "id": -1,
+          "name": "d",
+          "pathName": "pages/download/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "v",
+          "pathName": "pages/validate/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "my_book",
+          "pathName": "pages/myBook/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "mine",
+          "pathName": "pages/mine/index",
+          "query": "book_id=1604",
+          "scene": "1012"
+        },
+        {
+          "id": 6,
+          "name": "feedback",
+          "pathName": "pages/bookFeedBack/index",
+          "query": "book_id=1840",
+          "scene": "1012"
+        },
+        {
+          "id": 5,
+          "name": "听力测试",
+          "pathName": "pages/try/index",
+          "query": "page_name=听力&resource_id=34948&book_id=3075",
+          "scene": "1012"
+        },
+        {
+          "id": -1,
+          "name": "我的",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "详情",
+          "pathName": "pages/bookDetail/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "图书",
+          "pathName": "pages/index/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "已购",
+          "pathName": "pages/myClass/myClass",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "图书",
+          "pathName": "pages/index/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的图书",
+          "pathName": "pages/myClass/myClass",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的图书",
+          "pathName": "pages/index/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "测试页",
+          "pathName": "pages/test/test",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "信息",
+          "pathName": "pages/basicUserInfo/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "信息",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "myPoint",
+          "pathName": "pages/creditDetail/index",
+          "query": ""
+        },
+        {
+          "id": 26,
+          "name": "home_url",
+          "pathName": "pages/home/home",
+          "query": "url=/pages/exchange/exchange"
+        },
+        {
+          "id": -1,
+          "name": "兑换",
+          "pathName": "pages/exchange/exchange",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "兑换",
+          "pathName": "pages/exchange/exchange",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "xuexi",
+          "pathName": "pages/myClass/myClass",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "分享",
+          "pathName": "pages/share/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "分享",
+          "pathName": "pages/share/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "分享",
+          "pathName": "pages/share/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "我的",
+          "pathName": "pages/mine/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "优惠券",
+          "pathName": "pages/coupon/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "优惠券",
+          "pathName": "pages/myBook/index",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "优惠券",
+          "pathName": "pages/myClass/myClass",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "支付",
+          "pathName": "pages/wxBuy/wxBuy",
+          "query": "book_id=2906"
+        },
+        {
+          "id": -1,
+          "name": "详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "book_id=2637"
+        },
+        {
+          "id": -1,
+          "name": "优惠",
+          "pathName": "pages/couponClass/couponClass",
+          "query": "book_id=2906&coupon_ids=123"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:{origin:tl,book_id:2633}"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:{origin=tl&book_id=2633}"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:{origin=tl&book_id=2633"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:origin=tl&book_id=2633"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:origin%3Dtl%26book_id%3D2633"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "{scene:origin%3Dtl%26book_id%3D2633}"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:origin%3Dtl%26book_id%3D2633"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene:origin=tl&book_id=2933"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "origin=tl&book_id=2933"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "origin=tl&book_id=2991"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene=origin%3Dtl%26book_id%3D2633"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/home/home",
+          "query": "scene=book_id%3D2633%26origin%3Dtl"
+        },
+        {
+          "id": -1,
+          "name": "课程详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "scene=book_id%3D2633%26origin%3Dtl"
+        },
+        {
+          "id": -1,
+          "name": "我的订单",
+          "pathName": "pages/myOrder/myOrder",
+          "query": ""
+        },
+        {
+          "id": -1,
+          "name": "详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "book_id=3426"
+        },
+        {
+          "id": -1,
+          "name": "详情",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "book_id=2991"
+        },
+        {
+          "id": -1,
+          "name": "物理大招",
+          "pathName": "pages/subjectDetail/subjectDetail",
+          "query": "book_id=2991&subject_name=undefined&city_name=undefined&my_class=my_class"
+        },
+        {
+          "id": 54,
+          "name": "兑换码",
+          "pathName": "pages/exchange/exchange",
+          "query": "o=tlmall"
+        },
+        {
+          "id": 56,
+          "name": "听力测试",
+          "pathName": "pages/home/home",
+          "query": "",
+          "scene": "1035",
+          "referrerInfo": {}
+        },
+        {
+          "id": -1,
+          "name": "听力测试",
+          "pathName": "pages/bookDetail/index",
+          "query": "book_id=2992",
+          "scene": "1012"
+        },
+        {
+          "id": -1,
+          "name": "听力",
+          "pathName": "pages/try/index",
+          "query": "page_name=听力&resource_id=32408&book_id=1931"
+        },
+        {
+          "id": -1,
+          "name": "测试一下",
+          "pathName": "pages/bookDetail/index",
+          "query": "book_id=3871"
+        },
+        {
+          "id": -1,
+          "name": "测试一下",
+          "pathName": "pages/bookDetail/index",
+          "query": "book_id=3871",
+          "scene": "1043",
+          "referrerInfo": {
+            "appId": "wx743da1c44b80e337"
+          }
+        },
+        {
+          "id": -1,
+          "name": "测试一下",
+          "pathName": "pages/needAuth/index",
+          "query": "book_id=3871",
+          "scene": "1043",
+          "referrerInfo": {
+            "appId": "wx743da1c44b80e337"
+          }
+        },
+        {
+          "id": -1,
+          "name": "测试一下",
+          "pathName": "pages/bookDetail/index",
+          "query": "book_id=3871",
+          "scene": "1043",
+          "referrerInfo": {
+            "appId": "wx743da1c44b80e337"
+          }
+        },
+        {
+          "id": -1,
+          "name": "pages/try/index",
+          "pathName": "pages/try/index",
+          "query": "page_name=%E5%90%AC%E5%8A%9B&resource_id=35074&book_id=3513",
+          "scene": null
+        },
+        {
+          "id": -1,
+          "name": "1",
+          "pathName": "pages/try/index",
+          "query": "page_name=%E5%90%AC%E5%8A%9B&resource_id=35074&book_id=3513",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

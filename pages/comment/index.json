@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "写评语",
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

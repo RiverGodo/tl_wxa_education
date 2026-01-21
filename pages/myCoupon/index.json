@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的优惠券",
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index",
+    "coupon-item": "../../component/couponItem/couponItem"
+  }
+}

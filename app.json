@@ -1,0 +1,81 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/home/home",
+    "pages/popupRichText/popupRichText",
+    "pages/loadError/index",
+    "pages/bookFeedBack/index",
+    "pages/webViewPage/webViewPage",
+    "pages/validate/index",
+    "pages/area/index",
+    "pages/myDetail/index",
+    "pages/try/index",
+    "pages/bindPhone/index",
+    "pages/editNickName/index",
+    "pages/bookDetail/index",
+    "pages/downloadZip/index",
+    "pages/download/index",
+    "pages/comment/index",
+    "pages/myBook/index",
+    "pages/mine/index",
+    "pages/needAuth/index",
+    "pages/myCollection/index",
+    "pages/exchange/exchange",
+    "pages/myClass/myClass",
+    "pages/subjectDetail/subjectDetail",
+    "pages/wxBuy/wxBuy",
+    "pages/bookFav/index",
+    "pages/test/test",
+    "pages/basicUserInfo/index",
+    "pages/creditDetail/index",
+    "pages/iosexchange/iosexchange",
+    "pages/share/index",
+    "component/exchangeMode/index",
+    "pages/myCoupon/index",
+    "pages/myOrder/myOrder",
+    "pages/orderDetail/orderDetail",
+    "component/couponItem/couponItem",
+    "pages/couponClass/couponClass",
+    "pages/exchangeCredit/index"
+    
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "backgroundColor": "#f6f6f8",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#818181",
+    "selectedColor": "#00A874",
+    "borderStyle": "black",
+    "backgroundColor": "#fff",
+    "box-shadow": "0 0 6px 0",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "icons/book.png",
+        "selectedIconPath": "icons/book-active.png",
+        "text": "图书"
+      },
+      {
+        "pagePath": "pages/myClass/myClass",
+        "iconPath": "icons/buy.png",
+        "selectedIconPath": "icons/buy-active.png",
+        "text": "学习"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "iconPath": "icons/mine.png",
+        "selectedIconPath": "icons/mine-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "navigateToMiniProgramAppIdList": [
+    "wx80d8185838552fb3"
+  ],
+
+  "requiredBackgroundModes": ["audio"],
+  "sitemapLocation": "sitemap.json"
+}

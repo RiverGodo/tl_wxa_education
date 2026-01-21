@@ -1,0 +1,34 @@
+/* pages/needAuth/index.wxss */
+.need-auth{
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+}
+
+.need-auth-info{
+  font-size: 30rpx;
+  text-align: center;
+  margin-bottom: 40rpx;
+  opacity: .5;
+}
+.need-auth-body{
+  height: 800rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.need-auth-img image{
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50% 50%;
+  border: 1rpx solid #eee;
+}
+.need-auth-desc{
+  font-size: 30rpx;
+  margin-top: 30rpx;
+}
+button{
+  font-size: 30rpx;
+  background: #00A874;
+  color:#fff;
+}

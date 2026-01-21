@@ -1,0 +1,31 @@
+.nick-name {
+  width: 90%;
+  margin: 86rpx auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: row;
+  border-bottom: 1rpx solid #d9d9d9;
+  padding-bottom: 30rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.input {
+  margin-left: 20rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+}
+
+.btn {
+  width: 90%;
+  margin: 86rpx auto;
+  background: #00a874;
+  border-radius: 2px;
+  height: 80rpx;
+  font-size: 30rpx;
+  color: #fff;
+  letter-spacing: 1.8rpx;
+}

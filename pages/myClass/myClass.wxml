@@ -1,0 +1,35 @@
+<wxs src="../../utils/common.wxs" module="common" />
+<scroll-view>
+<view class="my-book">
+  <view class="book-list" bindtouchstart="touchstart" bindtouchmove="touchmove" data-id="1" wx:if="{{idx === 1}}">
+    <view wx:if="{{isVerifyBookList.length === 0}}" class="no-data">
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/not-add-subject.png'></image>
+      <view class='not-subject'>还没有添加任何课程</view>
+    </view>
+    <view class="book-item" wx:if="{{isVerifyBookList.length != 0}}" wx:key="{{item.book_id}}" wx:for="{{isVerifyBookList}}" bindtap="handleDownload" data-item="{{item}}" hover-class="none">
+      <view class="book-info">
+        <view class="name"><text class='name-subject'>{{item.subject}}</text><text>{{item.grade}}</text>
+          <view class='name-title'>{{item.title}}</view>
+        </view>
+        <view class='book-info-btm'>
+          <view class='book-info-portrait'>
+            <image src='{{item.teacher_img_url || teacher_img_url_default}}' class='portrait'></image>
+            <view>
+              <view style='margin-bottom:18rpx;'>{{item.teacher_name || teacher_name_default}}</view>
+              <view style='font-size: 11px;color: #8A8A8A;'>{{item.buy_count}}人报名</view>
+            </view>
+          </view>
+          <view style='text-align:right;margin-top:-44rpx;'>
+          <!-- 学习数量去掉，改成已更新的数量 -->
+  <!-- <view wx:if="{{item.is_not_study == 2}}" class='count-study'>{{item.has_learn_count}}/{{item.resource_total_count}}</view> -->
+            <view class='count-study'>已更新<text style='color:#00A974;'>{{item.resource_update_count}}</text>/{{item.resource_total_count}}</view>
+            <!-- <view wx:if="{{item.is_not_study == 0}}" class='count-study'>未学习</view>
+            <view wx:if="{{item.is_not_study == 1}}" class='count-study'>已学完</view> -->
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>
+</scroll-view>

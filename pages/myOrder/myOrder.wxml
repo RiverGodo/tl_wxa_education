@@ -1,0 +1,18 @@
+<view class='order-content'>
+  <view class='order-item' bindtap='handleClickItem' wx:for="{{myOrderList}}" wx:key="{{index}}" data-item="{{item}}">
+    <view class='title'>
+      <text class='title-sunject'>{{item.subject_name}}</text>
+      <text class='title-grade'>{{item.grade_name}}</text>
+      <text class='title-name'>{{item.curriculum_name}}</text>
+    </view>
+    <view class='sign-state'>
+      <view>报名成功</view>
+      <view>{{item.price==0?'免费':'￥'+item.price}}</view>
+    </view>
+  </view>
+  <view class="no-data" wx:if="{{myOrderList.length == 0}}">
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/no-order.png' class='no-order'></image>
+    <view class='not-subject'>暂无任何课程哦</view>
+  </view>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

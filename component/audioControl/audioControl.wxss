@@ -1,0 +1,68 @@
+
+.audio-area {
+  margin: 40rpx auto 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.audio-area .progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80rpx;
+}
+
+.audio-area .progress .progress-line-bg {
+  flex: 0 0 80%;
+  background: #ebebeb;
+  height: 4px;
+  border-radius: 100px;
+  position: relative;
+}
+
+.audio-area .progress .progress-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #00a874;
+}
+
+.audio-area .progress .progress-area {
+  flex: 1;
+  height: 20px;
+  width: 100%;
+  position: relative;
+}
+
+.audio-area .progress progress {
+  margin: 8px 2px auto 2px;
+}
+
+.audio-area .progress .progress-tag {
+  height: 20px;
+  width: 20px;
+  background: rgba(0, 168, 116, 0.2);
+  border-radius: 10px;
+  position: absolute;
+  top: 0;
+  padding: 0;
+}
+
+.audio-area .progress .time {
+  opacity: 0.5;
+  font-size: 20rpx;
+  color: #030303;
+  letter-spacing: 1.8rpx;
+  width: 100rpx;
+  text-align: center;
+}
+
+.audio-area .audio-btn {
+  display: flex;
+  justify-content: center;
+  margin-top: 40rpx;
+  margin-bottom: 100rpx;
+  align-items: center;
+}

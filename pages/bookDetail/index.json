@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "图书详情",
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

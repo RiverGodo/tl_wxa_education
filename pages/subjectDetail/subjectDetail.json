@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "课程详情",
+  "onReachBottomDistance": 100,
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "class-item": "../../component/classItem/classItem",
+    "error-msg": "../../component/errorMsg/index",
+    "exchange-mode": "../../component/exchangeMode/index",
+    "coupon-item": "../../component/couponItem/couponItem"
+  }
+}

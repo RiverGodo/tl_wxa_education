@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "图书教育",
+  "onReachBottomDistance": 50,
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "nav": "../../component/nav/index",
+    "nav-filter": "../../component/navFilter/index",
+    "error-msg": "../../component/errorMsg/index",
+    "book-item": "../../component/bookItem/bookItem"
+  }
+}

@@ -1,0 +1,224 @@
+.validate {
+  background: #f6f6f8;
+  overflow: auto;
+  height: 100vh;
+}
+
+.full-img{
+  width: 100%;
+  height: 100vh;
+}
+
+.validate-container {
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  margin: 0 auto;
+}
+
+.validate-title {
+  text-align: center;
+  margin-top: 80rpx;
+  font-size: 48rpx;
+  color: #00a874;
+  letter-spacing: 3.14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.validate-items {
+  margin-top: 80rpx;
+  margin-bottom: 80rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.validate-item {
+  flex: 0 0 28%;
+}
+
+.validate-item image {
+  float: left;
+}
+
+.validate-item view {
+  opacity: 0.8;
+  font-size: 18rpx;
+  color: #030303;
+  letter-spacing: 0.24rpx;
+  line-height: 26rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.validate-card {
+  background: #fff;
+  box-shadow: 0 0 20rpx 0 rgba(0, 0, 0, 0.10);
+  border-radius: 8rpx;
+  height: 312rpx;
+}
+
+.validate-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 50rpx 40rpx;
+}
+
+.validate-content .right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+/* common  */
+
+.style1 {
+  font-size: 36rpx;
+  color: #030303;
+  letter-spacing: 1.2px;
+}
+
+.style2 {
+  opacity: 0.5;
+  font-size: 24rpx;
+  color: #030303;
+  letter-spacing: 0.8rpx;
+  line-height: 40rpx;
+}
+
+.style3 {
+  font-size: 24rpx;
+  color: #030303;
+  letter-spacing: 0.8rpx;
+}
+
+.validate-scan-btn {
+  border: 1rpx solid #00a874;
+  border-radius: 200rpx;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  padding: 12rpx 30rpx;
+}
+
+.validate-span-btn-icon {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.validate-scan-content {
+  font-size: 26rpx;
+  color: #00a874;
+  letter-spacing: 0.74rpx;
+  margin-left: 15rpx;
+}
+
+.validate-eg{
+  width: 180rpx;
+  height: 107rpx;
+  margin-top: 40rpx;
+}
+
+/** 弹框 **/
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-height: 100%;
+  z-index: 25;
+}
+
+.modal-bg {
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-height: 100%;
+  z-index: 22;
+}
+
+.modal-container {
+  background: #fff;
+  border-radius: 10rpx;
+  width: 80%;
+  overflow: hidden;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -40%;
+  margin-top: -40%;
+  z-index: 25;
+}
+
+.modal-close-btn {
+  width: 40rpx;
+  height: 40rpx;
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+}
+.modal-title {
+  text-align: center;
+  font-size: 40rpx;
+  color: #00a874;
+  letter-spacing: 2.22rpx;
+  margin-top: 90rpx;
+  margin-bottom: 40rpx;
+}
+
+.modal-notice, .modal-input, .modal-button {
+   margin-left: 30rpx; 
+  /* margin-right: 30rpx; */
+}
+
+.modal-input input {
+  background: #f6f6f8;
+  border: 1rpx solid #d9d9d9;
+  border-radius: 6rpx;
+  height: 50rpx;
+  letter-spacing: 0;
+  padding-left: 30rpx;
+  margin-bottom: 30rpx;
+  font-size: 28rpx;
+}
+
+.modal-button button {
+  background: #00a874;
+  border-radius: 6rpx;
+  font-size: 28rpx;
+  color: #fff;
+  letter-spacing: 4rpx;
+  margin-bottom: 10rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  width: 100%;
+}
+
+.modal-notice text {
+  font-size: 28rpx;
+  color: #8c9095;
+  letter-spacing: 0;
+}
+
+.modal-notice {
+  padding-bottom: 80rpx;
+}
+
+.modal-placeholder {
+  color: #bdbfc2;
+}
+.open-dialog{
+  text-align: right;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  color: blue;
+  text-decoration: underline;
+}

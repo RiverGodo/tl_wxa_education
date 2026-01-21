@@ -1,0 +1,20 @@
+<!--pages/exchange/exchange.wxml-->
+<view class='exchange_wrap'>
+  <view class='code_exchange_container'>
+    <text class='exchange_title'>兑换码兑换</text>
+    <view class='exchange_border'>
+      <input maxlength="10 " placeholder="请输入10位兑换码 " bindinput="bindCodeInput" value="{{code}}" />
+    </view>
+    <button type="primary " size='mini' loading="{{isLoading}}" disabled="{{code == '' || isLoading}}" style="color:#ffffff;margin-top:40rpx;width:560rpx;height:80rpx;line-height:78rpx;background: {{code == ''?'#8C9095':'#00A874'}};" bindtap='exchange_code'>确定</button>
+  </view>
+  <view class='madel' wx:if="{{is_show_need_auth}}"></view>
+  <view class="need-auth-footer" wx:if="{{is_show_need_auth}}">
+    <view class="need-auth-info">请点击进入设置, 允许小程序使用用户信息</view>
+    <view>
+      <!-- <button bindtap="handleSetting">隐私设置</button> -->
+      <button open-type="getUserInfo" bindgetuserinfo="handleGetUserInfo">允许授权</button>
+    </view>
+  </view>
+  <view class='go-to-home'>返回首页</view>
+  <exchange-mode is_show_success="{{is_show_success}}" exchange_info="{{exchange_info}}" code="{{code}}"></exchange-mode>
+</view>

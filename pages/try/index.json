@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index"
+  }
+}

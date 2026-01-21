@@ -1,0 +1,74 @@
+.content .window-background-color {
+  height: 100%;
+}
+.form-control {
+  width: 100%;
+  margin: 86rpx auto 40rpx auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: row;
+  border-bottom: 1rpx solid #F0F0F7;
+  padding-bottom: 30rpx;
+  font-size: 32rpx;
+  color: rgba(3,3,3,0.50);
+  letter-spacing: 0;
+}
+
+.input {
+  margin-left: 20rpx;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 0;
+  opacity: 0.5;
+} 
+
+.btn {
+  width: 190rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  color: #00a874;
+  font-size: 26rpx;
+  border: 2rpx solid #00a874;
+  letter-spacing: 1.8rpx;
+  padding: 0;
+  background-color: #fff;
+  position:absolute;
+  right:30rpx;
+}
+
+.btn-hover {
+  border: 2rpx solid #CDCED3;
+  color: #A1A1A1;
+}
+.btn-keep {
+  width: 690rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #00a874;
+  color: #fff;
+  font-size: 30rpx;
+  letter-spacing: 1.8rpx;
+}
+.send-btn{
+  background: #eee;
+  /* border: 1rpx solid #ccc; */
+  color:#000;
+  width: 140rpx;
+}
+
+.explain {
+  font-size: 26rpx;
+  color: rgba(3,3,3,0.50);
+  line-height: 44rpx;
+  padding: 40rpx;
+}
+
+.small {
+  flex: 0 0 35%;
+  margin: 0;
+}
+.window-background-color{
+  background: #fff;
+  padding-left: 30rpx;
+}

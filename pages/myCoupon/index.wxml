@@ -1,0 +1,4 @@
+<view class='content'>
+  <coupon-item myCouponList="{{myCouponList}}" is_get_coupon="{{is_get_coupon}}"></coupon-item>
+  <error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

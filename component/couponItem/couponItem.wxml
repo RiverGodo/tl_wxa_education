@@ -1,0 +1,30 @@
+<view>
+  <view class='not_coupon' wx:if="{{myCouponList.length==0}}">
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/not-coupon-bg.png'></image>
+    <view>暂无折扣券</view>
+  </view>
+  <view class='coupon-item' wx:for="{{myCouponList}}" wx:key="{{index}}">
+    <view class='coupon-title'>{{item.coupon_name}}</view>
+    <view class='time'>
+      <text>{{item.start_date}}-{{item.end_date}} </text>
+      <view class="receive {{is_get_coupon==1&&item.obtain_count==0?'receive-active':''}}" bindtap='handleObtainCoupon' data-item="{{item}}" wx:if="{{!is_buy_coupon}}">{{is_get_coupon==1&&item.obtain_count==0?'点击领取':'立即使用'}}</view>
+      <view bindtap='handleHasChange' wx:if="{{is_get_coupon == 2 && is_buy_coupon}}" data-item="{{item}}">
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/has-change.png' wx:if="{{item.is_change}}"             class='change-coupon'></image>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/not-change.png' wx:if="{{!item.is_change}}"       class='change-coupon'></image>
+      </view>
+    </view>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/coupon-bg.png' class='coupon-bg'></image>
+    <view wx:if="{{is_get_coupon != 2}}">
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/has-received-coupon.png' wx:if="{{item.obtain_count>0}}" class='coupon-bg'></image>
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/has-use-coupon.png' class='coupon-bg' wx:if="{{state==2}}"></image>
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/has-expired-coupon.png' class='coupon-bg' wx:if="{{item.is_expired}}"></image>
+    </view>
+    <view class='coupon-price'><text>￥</text>{{item.discount_amount}}</view>
+    <view class='coupon-condition'>满{{item.limited_amount}}可以用</view>
+  </view>
+  <view class='confirm-use-coupon' wx:if="{{is_get_coupon == 2 && myCouponList.length!==0}}">确定</view>
+  <view class='get-coupon' wx:if="{{is_obtain_coupon_success}}">
+    <view class='get-coupon-title'>领取成功</view>
+    <view class='get-coupon-desc'>谢谢您的参与，祝您学习愉快！</view>
+  </view>
+</view>

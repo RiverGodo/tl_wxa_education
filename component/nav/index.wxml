@@ -1,0 +1,46 @@
+<view class="nav">
+  <view class="nav-inner">
+    <view style="padding-right: 40rpx">
+      <view class="nav-item {{item.name == navItem ? 'active' : ''}}" wx:key="{{idx}}" wx:for-index="idx" wx:for="{{navs}}" data-item="{{item}}" bindtap="handleSetActive">
+        {{item.name}}</view>
+    </view>
+  </view>
+   <view class="more" bindtap="handleShowRightWindow">
+    <view class="more-wrap">
+      <image style="width: 36rpx;height: 34.8rpx;position:relative;top:4rpx;" mode="aspectFit" src="https://sfile.tledu100.com/tl-book/wxa/images/filter.png"></image>
+    </view>
+  </view> 
+  <view class="right-window {{isShow}}">
+    <view class="right-window-bg" bindtap="close"></view>
+    <view class="right-window-main">
+      <view class="right-window-wrap">
+        <view class="versions">
+          <view class="title">版本</view>
+          <view wx:if="{{versions.length == 0}}" class="no-data">没有找到内容~~</view>
+          <view class="versions-main">
+            <view style="margin-right: {{(idx + 1) % 3 == 0 ? '0px':''}}" wx:for-index="idx" class="select-item {{item.isSelect ? 'is-select' : ''}}" wx:key="{{idx}}" data-item="{{item}}" wx:for="{{versions}}" bindtap="hanldeSelectVersion">{{item.version_years}}版本</view>
+          </view>
+        </view>
+        <view class="versions">
+          <view class="title">年级</view>
+          <view class="versions-main">
+            <view style="margin-right: {{(idx + 1) % 3 == 0 ? '0px':''}}" wx:key="{{idx}}" wx:for="{{grades}}" class="select-item {{item.isSelect ? 'is-select' : ''}}" wx:for-index="idx" data-item="{{item}}" bindtap="hanldeSelectGrade">{{item.name}}</view>
+          </view>
+        </view>
+        <view class="subjects">
+          <view class="title">学科</view>
+          <view wx:if="{{subjects.length == 0}}" class="no-data">没有找到内容~~</view>
+          <view class="subjects-main">
+            <view style="margin-right: {{(idx + 1) % 3 == 0 ? '0px':''}}" wx:key="idx" wx:for-index="idx" class="select-item {{item.isSelect ? 'is-select' : ''}}" data-item="{{item}}" wx:for="{{subjects}}" bindtap="hanldeSelectSubject">{{item.name}}
+            </view>
+          </view>
+        </view>
+
+      </view>
+      <view class="footer">
+        <view class="footer-item" bindtap="handleReset">重置</view>
+        <view class="footer-item" bindtap="handleDone">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

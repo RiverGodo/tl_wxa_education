@@ -1,0 +1,73 @@
+  <view class="page-home-wrap" id="book_img">
+    <view class='tab'>
+      <view bindtap='handleTab' data-id="1">首页</view>
+      <view bindtap='handleTab' data-id="2">物理</view>
+      <view bindtap='handleTab' data-id="3">英语</view>
+      <view bindtap='handleTab' data-id="4">数学</view>
+      <view bindtap='handleTab' data-id="5">化学</view>
+      <view class='subject-active' animation="{{animationData}}"></view>
+    </view>
+    <view wx:for="{{pop_model_list}}" wx:for-item="child" wx:for-index="idx"   v-if="pop_model_list.length>0">
+         <model isShow="{{child.show}}" bindcloseModel="setShowModel" data-idx="{{idx}}">
+            <view class="model_view" >
+                <image class="model_image"   bindtap="bannerTap" data-href="{{child.href}}" data-type="{{1}}"  data-idx="{{idx}}"  mode="widthFix" src="{{child.popup_cover_img}}" role="img"></image>
+            </view>
+          </model>
+    </view>
+    <view style='height:96rpx'></view>
+      <view class="banner" hover-class="none" wx:if="{{ids==1}}">
+      <swiper circular="{{true}}" indicator-dots="{{true}}" autoplay="{{true}}" indicator-color="rgba(255, 255, 255, .5)" indicator-active-color="rgba(255, 255, 255, 1)">
+        <block wx:for="{{banners}}" wx:for-index="idx" wx:key="{{idx}}">
+          <swiper-item>
+            <image src="{{item.cover_img}}" mode="aspectFill" data-href="{{item.href}}" data-type="{{2}}" data-idx="{{idx}}" bindtap='bannerTap' />
+          </swiper-item>
+        </block>
+      </swiper>
+    </view>
+    <view bindtouchstart="touchstart" bindtouchend="touchend">
+      <view class='book-list-title' wx:if="{{ids==1}}">
+        <view class='title'>
+          <text>推荐课程</text>
+        </view>
+      </view>
+      <view class="book-list" wx:if="{{selectedItem == 0}}" hover-class="none">
+        <view wx:if="{{curriculumList.length == 0 && isLoading}}" style="padding-top: 80rpx;" class="no-data">没有找到内容~~</view>
+        <class-item bookList="{{curriculumList}}" is_show_price="{{is_show_price}}"/>
+        <view class="no-more-data" wx:if="{{noMoreData_curriculum}}" hover-class="none">
+          暂无更多内容
+        </view>
+      </view>
+    </view>
+    <view class='new-user-modal' wx:if="{{false}}"></view>
+    <view class='home-new-user' wx:if="{{false}}">
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/home-new-user.png' class='new-user-title-img'></image>
+      <view class='new-user-subject'>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/home-new-user-subject.png'></image>
+        <view>
+          <view class='new-user-content-top'>在线课程</view>
+          <view>高考技巧小合集</view>
+        </view>
+      </view>
+      <view class='new-user-juan'>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/home-new-user-juan.png'></image>
+        <view>
+          <view class='new-user-content-top'>全科优惠卷</view>
+          <view>满100元减30元</view>
+        </view>
+      </view>
+      <view class='new-user-credit'>
+        <image src='https://sfile.tledu100.com/tl-book/wxa/images/home-new-user-credit.png'></image>
+        <view>
+          <view class='new-user-content-top'>图书学分</view>
+          <view>1000学分抵10元</view>
+        </view>
+      </view>
+      <view class='get-new-user'>全部领取</view>
+    </view>
+    <!-- <view class='home-modal'></view>
+    <view class="modal">
+      <view class='modal-title'></view>
+    </view> -->
+<!-- <basic-info city="{{city}}"></basic-info> -->
+<error-msg errorConfig="{{errorConfig}}"></error-msg>
+</view>

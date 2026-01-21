@@ -1,0 +1,264 @@
+/* pages/wxBuy/wxBuy.wxss */
+.page {
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+.title {
+  height: 204rpx;
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid #F5F5F5;
+  background-color: #fff;
+}
+.exam_title {
+  font-size: 36rpx;
+  color: #333;
+  letter-spacing: 0;
+  line-height: 60rpx;
+  padding: 30rpx 30rpx 20rpx;
+}
+
+.price {
+  font-size: 40rpx;
+  color: #333;
+  letter-spacing: 0.17px;
+  padding-left: 30rpx;
+}
+
+.coupon {
+  font-size: 30rpx;
+  color: #333333;
+  height: 100rpx;
+  line-height: 100rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  border-bottom: 2rpx solid #f5f5f5;
+  padding: 0 30rpx;
+}
+
+.coupon image {
+  width: 22rpx;
+  height: 30rpx;
+  margin-left: 12rpx;
+}
+
+.credit {
+  padding: 28rpx 30rpx;
+  padding-bottom: 0;
+  border-bottom: 10rpx solid #F5F5F5;
+  background-color: #fff;
+  position: relative;
+}
+
+.credit-switch {
+  position: absolute;
+  right: 30rpx;
+  top: 50rpx;
+}
+
+.credit-total {
+  font-size: 30rpx;
+  color: #000;
+  position: relative;
+}
+
+.credit-total-most {
+  color: #F54802;
+}
+
+.credit-total-add-reduce {
+  width: 140rpx;
+  height: 50rpx;
+  text-align: center;
+  display: inline-block;
+  line-height: 50rpx;
+  border: 2rpx solid #EEE;
+  margin: 0 20rpx;
+  vertical-align: middle;
+  border-radius: 4rpx;
+}
+
+.credit-explain {
+  font-size: 26rpx;
+  color: #000000;
+  padding-top: 10rpx;
+  padding-bottom: 28rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.credit-explain image {
+  width: 32rpx;
+  height: 32rpx;
+  vertical-align: middle;
+}
+
+.price-credit-explain {
+  padding: 28rpx 30rpx;
+  border-bottom: 2rpx solid #F5F5F5;
+  font-size: 30rpx;
+  background: #fff;
+}
+
+.origin-price-explain {
+  height: 64rpx;
+}
+
+.origin-price-explain .price-explain-right {
+  float: right;
+}
+
+.special-explain-right {
+  float: right;
+}
+
+.credit-explain-off-right {
+  float: right;
+  color: #F54802;
+}
+.special-explain {
+  height: 64rpx;
+}
+
+.credit-explain-off {
+  height: 64rpx;
+}
+
+.wx-pay {
+  font-size: 30rpx;
+  color: #000000;
+  letter-spacing: 2rpx;
+  display: inline-block;
+  padding: 29rpx 30rpx;
+  border-bottom: 10rpx solid #f5f5f5;
+  width:100%;
+  box-sizing:border-box;
+  background: #fff;
+}
+
+.wx-pay image {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 20rpx;
+  vertical-align: middle;
+}
+
+.buy text {
+  font-size: 36rpx;
+  color: #F35510;
+}
+
+.footer-buy {
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 30rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.footer-buy .real-pay {
+  width: 460rpx;
+  color: #000;
+  padding-left: 30rpx;
+  border: none;
+  outline: none;
+  background-color: #fff;
+  text-align: left;
+  display: inline-block;
+}
+
+.footer-buy .real-pay text {
+  font-size: 36rpx;
+  color: #F35510;
+}
+
+.ready-pay {
+  width: 260rpx;
+  text-align: center;
+  background-color: #00A874;
+  color: #fff;
+  display: inline-block;
+}
+
+.credit-tag {
+  font-size: 30rpx;
+  color: #000;
+  margin-top: 40rpx;
+  padding-bottom: 28rpx;
+}
+
+.credit-explain-color {
+  color: #F35510
+}
+
+.credit-deduct {
+  color: #F35510;
+}
+
+.share-madel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.50);
+}
+
+/* 领取优惠券 */
+.coupon-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 872rpx;
+  background-color: #fff;
+  padding-bottom: 112rpx;
+  border-top-right-radius: 20rpx;
+  border-top-left-radius: 20rpx;
+}
+.coupon-title-name {
+  font-size: 36rpx;
+  color: #333333;
+  letter-spacing: 1.2rpx;
+  padding-top: 20rpx;
+  padding-bottom: 48rpx;
+  text-align: center;
+  position: relative;
+}
+
+.coupon-title-close {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 30rpx;
+}
+
+.change-coupon {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.not-change-coupon {
+  color: #8A8A8A;
+}
+
+.is-change-coupon {
+  padding: 0 80rpx;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #F5F5F5;
+}
+
+.change-coupon-active {
+  background: #00A974;
+  width: 216rpx;
+  height: 4.4rpx;
+  border-radius: 16px;
+  position: relative;
+  bottom: 4rpx;
+  left: 60rpx;
+}

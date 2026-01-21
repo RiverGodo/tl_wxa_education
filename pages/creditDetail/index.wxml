@@ -1,0 +1,62 @@
+<!--pages/creditDetail/index.wxml-->
+<view class='my-point'>
+  <view class='point'>
+    <text>{{my_point}}</text>{{base_str}}
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/xuefen-wenhao.png'  bindtap='showDetailModal'></image>
+  </view>
+  <view class='point-panel big'>
+    <view class='button' bindtap='goChange'>兑换{{base_str}}</view>
+  </view>
+  <view class='point-list-title'>{{base_str}}明细</view>
+  <view wx:if="{{data.length == 0}}" class='no-log'>
+    <image wx:if="{{base_str == '学币'}}" src='https://sfile.tledu100.com/tl-book/wxa/images/no-xuebi.png'></image>
+    <image wx:if="{{base_str == '学分'}}" src='https://sfile.tledu100.com/tl-book/wxa/images/no-xuefen.png'></image>
+    暂无{{base_str}}
+  </view>
+  <!--待领取学分列表-->
+  <view wx:if="{{base_str == '学分' && can_get_point_list.length > 0}}" wx:for="{{can_get_point_list}}" wx:key="order_id" class='info'>
+    <view>
+      <view style='margin-bottom:20rpx;'>{{item.name}}</view>
+      <view style='font-size:24rpx;color:#A1A1A1;'>{{item.create_time}}</view>
+    </view>
+    <view class='point-panel small'>
+      <view class='button' data-order="{{item.order_id}}" bindtap='getLianKaoPoint'>领{{base_str}}
+        <view class='badage'></view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{data.length > 0}}" wx:for="{{data}}" wx:key="id" class='info'>
+    <view>
+      <view style='margin-bottom:20rpx;'>{{item.info}}</view>
+      <view style='font-size:24rpx;color:#A1A1A1;'>{{item.create_time}}</view>
+    </view>
+    <view class="detail {{item.is_show ? 'active' : ''}}">{{item.value}}</view>
+  </view>
+</view>
+<!--绑定手机号-->
+<view wx:if="{{is_show_bind_phone}}">
+  <view class='bind-phone-mode' bindtap='closeBindPhone'></view>
+  <view class='bind-phone'>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/bind-phone.png'></image>
+    <view class='bind-phone-close' bindtap='closeBindPhone'>x</view>
+    <view class='bind-phone-title'>您还没有绑定手机号</view>
+    <view class='bind-phone-titles'>看课前要确定绑定了手机哦！</view>
+    <view class='go-to-bind-phone' bindtap='handleGoToBind'>去绑定
+      <image src='https://sfile.tledu100.com/tl-book/wxa/images/right-arrow.png' class='right-arrow'></image>
+    </view>
+  </view>
+</view>
+<!-- 成功弹框 -->
+<view class="modal" wx:if="{{given_point > 0}}">
+  <view class='img-container'>
+    <image src='https://sfile.tledu100.com/tl-book/wxa/images/get-point-success.png'></image>
+  </view>
+  <view class="modal-container">
+    <view class='add-point'>
+      <text class='score'>+{{given_point}}</text>
+      <text class='text'>{{base_str}}</text>
+    </view>
+    <view class="desc">{{base_str}}奖励已存入您的账户</view>
+    <button class="modal-button" bindtap="closeModal">知道了</button>
+  </view>
+</view>

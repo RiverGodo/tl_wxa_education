@@ -1,0 +1,27 @@
+/* download  */
+
+.book-name {
+  margin: 40rpx auto 20rpx auto;
+  font-size: 32rpx;
+  color: #030303;
+  letter-spacing: 1.8rpx;
+  line-height: 50rpx;
+  word-break: break-all;
+}
+
+.book-description {
+  opacity: 0.5;
+  font-size: 24rpx;
+  color: #030303;
+  letter-spacing: 0;
+  margin: 0 auto;
+  text-align: center;
+  word-break: break-all;
+}
+
+.download-content {
+  margin: 20rpx auto 0 auto;
+  text-align: center;
+  padding-top: 100rpx;
+  border-top: 1rpx solid #eee;
+}

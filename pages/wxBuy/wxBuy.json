@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "error-msg": "../../component/errorMsg/index",
+    "coupon-item": "../../component/couponItem/couponItem"
+  }
+}
